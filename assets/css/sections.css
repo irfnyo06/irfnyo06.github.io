@@ -294,3 +294,8 @@ a.proj__media:hover img { transform: scale(1.025); }
 }
 @media (prefers-reduced-motion: reduce) { .js .rv-clip::after { display: none; } .js .rv-clip img { scale: 1; } }
 
+
+/* Ikon pautan Contact */
+.contact__links span { display: inline-flex; align-items: center; gap: 10px; }
+.contact__links .ic { width: 16px; height: 16px; flex: none; color: var(--black); }
+.contact__links li { align-items: center; }
