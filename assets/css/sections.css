@@ -286,3 +286,12 @@ a.proj__media:hover img { transform: scale(1.025); }
     .manifesto__photo { width: min(100%, 420px); margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .js .rv-clip::after { display: none; } .js .rv-clip img { scale: 1; } }
+
+/* About: potret kedua di kanan */
+.profile__alt { position: relative; margin: 0 0 0 auto; padding: 0; flex: none; width: clamp(220px, 22vw, 340px); aspect-ratio: 886 / 1120; overflow: hidden; border-radius: 22px; background: #6a6a6a; }
+.profile__alt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.profile__alt figcaption { position: absolute; left: 18px; bottom: 16px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.8); }
+.profile__card { gap: 0 clamp(24px, 3vw, 48px); }
+@media (min-width: 1101px) { .profile__card .profile__name { font-size: clamp(36px, 3.6vw, 60px); } .profile__head { flex: 1 1 auto; } }
+@media (max-width: 1100px) and (min-width: 601px) { .profile__card { flex-wrap: wrap; gap: 0; } .profile__head { flex: 1 1 0; min-width: 40%; } .profile__alt { width: min(46%, 340px); margin-top: 48px; } }
+@media (max-width: 600px) { .profile__alt { width: 100%; margin: 36px 0 0; } }
