@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irfan — Portfolio · Software Developer</title>
+<meta name="description" content="Portfolio of Irfan Hakimi bin Nor Shelyzam (Irfan), software developer and Diploma in Information Technology (Software and Application Development) student at Politeknik Tuanku Syed Sirajuddin.">
+<meta name="theme-color" content="#000000">
+<script>document.documentElement.classList.add('js');</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+</head>
+<body>
+
+<!-- Two-ring icon, reused in several places -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="rings" viewBox="0 0 44 28"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="30" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+
+<div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+    <a href="#top" class="header__logo"><b>irfan</b></a>
+    <nav class="header__menu" aria-label="Menu">
+        <a href="#work">Work</a>
+        <a href="#manifesto">Manifesto</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+        <canvas class="hero__canvas" aria-hidden="true"></canvas>
+        <p class="hero__eyebrow"><span class="hero__line"></span>Portfolio · 2026<span class="hero__line"></span></p>
+        <h1 class="hero__title" data-split>Irf<em>a</em>n</h1>
+        <p class="hero__sub">Irfan Hakimi bin Nor Shelyzam · Software developer, from mobile apps to 3D games</p>
+
+        <a href="#work" class="scroll-badge" aria-label="Scroll down">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+                <defs><path id="badge-circle" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
+                <text><textPath href="#badge-circle" textLength="224" lengthAdjust="spacing">SCROLL DOWN · SCROLL DOWN · </textPath></text>
+            </svg>
+            <svg class="scroll-badge__rings"><use href="#rings"/></svg>
+        </a>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section id="work" class="section work">
+        <div class="container">
+            <p class="label rv"><span class="arrow">→</span> Selected work</p>
+
+            <div class="work__grid">
+                <!-- 01 LaserAR -->
+                <article class="work__item rv">
+                    <div class="work__media" data-cursor="View" aria-label="LaserAR">
+                        <img src="assets/img/projects/laserar.jpg" alt="LaserAR app: product catalogue, live AR wall preview and order tracking" loading="lazy">
+                    </div>
+                    <h3 class="work__title">LaserAR</h3>
+                    <p class="work__tags">Flutter, Dart, Firebase, AR, ToyyibPay, Blender</p>
+                    <p class="work__desc">Final year project, built in a team of three for NZ LaserWork Creation. A mobile AR ordering system that replaces messy WhatsApp orders: customers preview laser-cut designs on their own wall with live AR, get an automatic price by size and material, pay securely through ToyyibPay and track every order in real time. Separate customer, staff and admin roles, built with Agile.</p>
+                    <p class="work__award"><span class="dot"></span><span>Gold Medal, INNOCOM2026 (Top 3 Best Project)</span></p>
+                </article>
+
+                <!-- 02 Firodos Rally -->
+                <article class="work__item rv">
+                    <a href="https://irfnyo06.github.io/firodos-rally/" target="_blank" rel="noopener" class="work__media" data-cursor="Play" aria-label="Firodos Rally">
+                        <img src="assets/img/projects/firodos-rally.jpg" alt="Firodos Rally main menu" loading="lazy" style="object-position: 8% 50%;">
+                    </a>
+                    <h3 class="work__title">Firodos Rally</h3>
+                    <p class="work__tags">Three.js, WebGL, Jolt Physics, Effekseer</p>
+                    <p class="work__desc">A 3D rally game that runs right in the browser: seven tours, 21 stages on real circuit lines, six cars and one co-driver. Vehicle physics, rain, snow and night conditions, and a ghost car.</p>
+                    <a href="https://irfnyo06.github.io/firodos-rally/" target="_blank" rel="noopener" class="link-arrow"><span class="arrow">→</span> <span>Play now</span></a>
+                </article>
+
+                <!-- 03 Duit -->
+                <article class="work__item rv">
+                    <a href="https://duit-app-a2d78.web.app" target="_blank" rel="noopener" class="work__media" data-cursor="Open" aria-label="Duit">
+                        <img src="assets/img/projects/duit.jpg" alt="Duit app: sign-in screen and how-it-works guide" loading="lazy">
+                    </a>
+                    <h3 class="work__title">Duit</h3>
+                    <p class="work__tags">JavaScript, Vite, Firebase, Firestore, Tailwind CSS, Tesseract.js, PWA</p>
+                    <p class="work__desc">A daily money tracker that shows where every ringgit goes. Record spending in seconds, or snap a receipt and let OCR fill in the amount. Set a daily limit that lasts until payday, never miss a monthly bill, split bills with friends, save towards goals and read clear monthly reports. Installs on Android, iPhone and computer, works offline, in English and Bahasa Melayu. An earlier version was built in Laravel and MySQL.</p>
+                    <a href="https://duit-app-a2d78.web.app" target="_blank" rel="noopener" class="link-arrow"><span class="arrow">→</span> <span>Open the app</span></a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section class="section stack">
+        <div class="container">
+            <p class="label label--center rv">Tools I work with</p>
+            <p class="stack__list rv">Flutter, Dart, Firebase, Laravel, PHP, MySQL, Three.js, JavaScript, Vite, Tailwind CSS, HTML5 &amp; CSS, Python, Java, Blender, Power BI, Android Studio.</p>
+            <div class="stack__cta rv"><a href="#contact" class="pill pill--grad"><span class="arrow">→</span> <span>Let’s build something together</span></a></div>
+        </div>
+    </section>
+
+    <!-- ============ MANIFESTO ============ -->
+    <section id="manifesto" class="section manifesto">
+        <div class="container">
+            <p class="label rv"><span class="arrow">→</span> Manifesto</p>
+            <p class="manifesto__text" data-scrub>I build, engineer and challenge myself, to create software that is clear, fast and genuinely useful.</p>
+            <svg class="manifesto__rings"><use href="#rings"/></svg>
+        </div>
+    </section>
+
+    <!-- ============ THREE PILLARS ============ -->
+    <section class="pillars">
+        <div class="container">
+            <div class="pillar rv">
+                <p class="pillar__label"><span class="arrow arrow--down">↘</span> Build</p>
+                <div class="pillar__visual"><div class="ring3d ring3d--gold"><i></i><i></i><i></i></div></div>
+                <p class="pillar__text"><span class="pillar__no">01</span>From a real problem to a real app. LaserAR started as manual ordering over WhatsApp, and ended with a Gold Medal at INNOCOM2026.</p>
+            </div>
+            <div class="pillar rv">
+                <p class="pillar__label"><span class="arrow arrow--down">↘</span> Engineer</p>
+                <div class="pillar__visual"><div class="ring3d ring3d--green"><i></i><i></i><i></i></div></div>
+                <p class="pillar__text"><span class="pillar__no">02</span>Solid foundations under every screen. Duit stores every amount as whole sen and works out balances, bills and daily limits from the records, so the numbers always add up.</p>
+            </div>
+            <div class="pillar rv">
+                <p class="pillar__label"><span class="arrow arrow--down">↘</span> Challenge</p>
+                <div class="pillar__visual"><div class="ring3d ring3d--iris"><i></i><i></i><i></i></div></div>
+                <p class="pillar__text"><span class="pillar__no">03</span>I learn by building. Firodos Rally is a 3D rally game with vehicle physics that runs right in the browser, with nothing to install.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FULL-BLEED IMAGE + APPROACH ============ -->
+    <section class="beyond">
+        <div class="beyond__media" data-parallax>
+            <img src="assets/img/irfan-floor.jpg" alt="Irfan Hakimi seated on a studio floor" loading="lazy">
+        </div>
+        <div class="container beyond__body">
+            <p class="label rv"><span class="arrow">→</span> Approach</p>
+            <div class="beyond__row">
+                <p class="beyond__text rv">Every project starts with a real problem. I get a working version running early, then improve it with each round of feedback. Mobile, web or 3D in the browser, the goal stays the same: software people actually use.</p>
+                <a href="#about" class="pill pill--grad rv"><span class="arrow">→</span> <span>About me</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ROTATED TILE GALLERY ============ -->
+    <section class="tiles" aria-label="Gallery">
+        <div class="tiles__inner">
+            <div class="tiles__row" data-speed="1">
+                <figure class="tile"><img src="assets/img/projects/firodos-rally-2.jpg" alt="" loading="lazy"></figure>
+                <figure class="tile"><img src="assets/img/projects/laserar.jpg" alt="" loading="lazy"></figure>
+                <figure class="tile"><img src="assets/img/projects/firodos-rally-4.jpg" alt="" loading="lazy"></figure>
+                <figure class="tile"><img src="assets/img/projects/duit.jpg" alt="" loading="lazy"></figure>
+                <figure class="tile"><img src="assets/img/projects/firodos-rally.jpg" alt="" loading="lazy"></figure>
+                <figure class="tile"><img src="assets/img/irfan-standing.jpg" alt="" loading="lazy"></figure>
+            </div>
+            <div class="tiles__row" data-speed="-1">
+                <figure class="tile"><img src="assets/img/projects/duit-2.jpg" alt="" loading="lazy"></figure>
+                <figure class="tile"><img src="assets/img/projects/firodos-rally-3.jpg" alt="" loading="lazy"></figure>
+                <figure class="tile"><img src="assets/img/projects/laserar-2.jpg" alt="" loading="lazy"></figure>
+                <figure class="tile"><img src="assets/img/projects/firodos-rally-2.jpg" alt="" loading="lazy"></figure>
+                <figure class="tile"><img src="assets/img/irfan-floor.jpg" alt="" loading="lazy"></figure>
+                <figure class="tile"><img src="assets/img/projects/firodos-rally-4.jpg" alt="" loading="lazy"></figure>
+            </div>
+            <div class="tiles__row" data-speed="1">
+                <figure class="tile"><img src="assets/img/projects/firodos-rally.jpg" alt="" loading="lazy"></figure>
+                <figure class="tile"><img src="assets/img/irfan-standing.jpg" alt="" loading="lazy"></figure>
+                <figure class="tile"><img src="assets/img/projects/firodos-rally-3.jpg" alt="" loading="lazy"></figure>
+                <figure class="tile"><img src="assets/img/projects/laserar-3.jpg" alt="" loading="lazy"></figure>
+                <figure class="tile"><img src="assets/img/projects/firodos-rally-2.jpg" alt="" loading="lazy"></figure>
+                <figure class="tile"><img src="assets/img/projects/duit.jpg" alt="" loading="lazy"></figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section about">
+        <div class="container">
+            <p class="label rv"><span class="arrow">→</span> About</p>
+            <h2 class="about__title rv-mask"><span class="mask"><span>Student, developer,</span></span><span class="mask"><span>builder.</span></span></h2>
+
+            <article class="profile">
+                <p class="profile__role rv">Software Developer · Diploma in IT student, PTSS</p>
+                <div class="profile__card">
+                    <figure class="profile__photo rv">
+                        <!-- Put your photo at assets/img/irfan.jpg -->
+                        <img src="assets/img/irfan.jpg" alt="Irfan Hakimi" onerror="this.parentNode.classList.add('is-empty');this.remove();">
+                        <figcaption>Photo coming soon</figcaption>
+                    </figure>
+                    <div class="profile__head">
+                        <h3 class="profile__name rv-mask"><span class="mask"><span>Irfan Hakimi</span></span><span class="mask"><span>bin Nor Shelyzam</span></span></h3>
+                        <p class="profile__nick rv">Call me <em>Irfan</em></p>
+                        <button type="button" class="profile__toggle rv" aria-expanded="false" aria-controls="profile-more" data-cursor="Open">
+                            <span class="sr">Show details</span>
+                        </button>
+                    </div>
+                </div>
+                <p class="profile__count">(1)</p>
+
+                <div class="profile__more" id="profile-more">
+                    <div class="profile__more-inner">
+                        <p class="profile__bio">I’m Irfan Hakimi bin Nor Shelyzam, Irfan for short, a final-year Diploma in Information Technology (Software and Application Development) student at Politeknik Tuanku Syed Sirajuddin. I build mobile apps, web systems and 3D games, and I am looking for an internship placement as a software developer.</p>
+
+                        <ul class="facts">
+                            <li><b>3.62</b><span>Current CGPA</span></li>
+                            <li><b>2×</b><span>Dean’s List, Semesters 1 &amp; 5</span></li>
+                            <li><b>Gold</b><span>INNOCOM2026</span></li>
+                        </ul>
+
+                        <div class="lists">
+                            <div>
+                                <h4 class="list-title">Education</h4>
+                                <ul class="rows">
+                                    <li><span>Politeknik Tuanku Syed Sirajuddin<small>Diploma in Information Technology (Software and Application Development)</small></span><em>2024 — Present</em></li>
+                                    <li><span>SMK Syed Sirajuddin, Perlis<small>Sijil Pelajaran Malaysia (SPM)</small></span><em>2023</em></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="list-title">Awards &amp; training</h4>
+                                <ul class="rows">
+                                    <li><span>Gold Medal, INNOCOM2026<small>LaserAR, Top 3 Best Project</small></span><em>2026</em></li>
+                                    <li><span>Leveraging Power BI for Business Intelligence Solutions<small>Power BI training</small></span><em>2026</em></li>
+                                    <li><span>KPI Industry Expert Enrichment Program (IEEP)<small>Data Driven Python Workshop</small></span><em>2026</em></li>
+                                    <li><span>POLYCC Skills<small>Volunteer, Web Application Division</small></span><em>—</em></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ============ CONTACT (white) ============ -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <p class="label rv"><span class="arrow">→</span> Contact</p>
+            <h2 class="contact__title rv-mask"><span class="mask"><span>Keep in touch <svg class="contact__rings"><use href="#rings"/></svg></span></span></h2>
+
+            <div class="contact__grid">
+                <div class="contact__lead">
+                    <p class="contact__small rv">Start a conversation</p>
+                    <a href="mailto:irfanshelyzam06@gmail.com" class="contact__mail rv" data-cursor="Email">irfanshelyzam06@gmail.com</a>
+                    <ul class="contact__links rv">
+                        <li><span>Phone</span><a href="tel:+601167844952" data-cursor="Call">+60 11-6784 4952</a></li>
+                        <li><span>WhatsApp</span><a href="https://wa.me/601167844952" target="_blank" rel="noopener" data-cursor="Chat">Message me</a></li>
+                        <li><span>Instagram</span><a href="https://www.instagram.com/irf_unn/" target="_blank" rel="noopener" data-cursor="Follow">@irf_unn</a></li>
+                    </ul>
+                    <p class="contact__note rv">Final-year Diploma in IT student, open for a software developer internship. Say hello and I'll reply soon.</p>
+                </div>
+                <figure class="contact__photo rv">
+                    <img src="assets/img/irfan-standing.jpg" alt="Irfan Hakimi bin Nor Shelyzam standing" loading="lazy" width="1088" height="1456">
+                </figure>
+            </div>
+
+            <div class="contact__cols">
+                <div class="rv">
+                    <p class="contact__small">Location</p>
+                    <h3>Shah Alam</h3>
+                    <p>Selangor, Malaysia</p>
+                </div>
+                <div class="rv">
+                    <p class="contact__small">Education</p>
+                    <h3>PTSS</h3>
+                    <p>Diploma in IT (Software and Application Development)</p>
+                </div>
+                <div class="rv">
+                    <p class="contact__small">Status</p>
+                    <h3>Open</h3>
+                    <p>for internship</p>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <span>© <span id="year">2026</span> Irfan Hakimi bin Nor Shelyzam</span>
+                <a href="#top">Back to top ↑</a>
+            </footer>
+        </div>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/hero-shader.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

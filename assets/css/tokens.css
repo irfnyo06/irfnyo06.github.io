@@ -1,0 +1,44 @@
+/* Design tokens: gelap, monokrom, warna cecair hanya sebagai media */
+:root {
+    /* Warna */
+    --black: #000000;
+    --white: #ffffff;
+    --ink: #181818;
+    --gray: #9a9a9a;
+    --gray-2: #6d6d6d;
+    --gray-3: #636363;
+    --line: rgba(255, 255, 255, .16);
+    --line-light: rgba(0, 0, 0, .12);
+
+    /* Kecerunan (media sahaja: e-mel, butang pil, cincin) */
+    --iridescent: linear-gradient(90deg, rgb(160, 224, 171), rgb(255, 172, 46) 50%, rgb(165, 45, 37));
+    --pill-grad: linear-gradient(90deg, #5a4420 0%, #3a4a2e 55%, #2b4a38 100%);
+
+    /* Fon */
+    --font: 'Poppins', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    /* Saiz teks */
+    --t-label: 13px;
+    --t-small: 14px;
+    --t-body: 16px;
+    --t-lead: clamp(20px, 2.1vw, 28px);
+    --t-hero: clamp(72px, 10vw, 150px);
+    --t-list: clamp(26px, 3.2vw, 42px);
+    --t-manifesto: clamp(46px, 7.4vw, 108px);
+    --t-h2: clamp(44px, 6.2vw, 90px);
+    --t-name: clamp(40px, 4.4vw, 60px);
+
+    /* Susun atur */
+    --page: 1078px;
+    --gutter: clamp(20px, 5vw, 48px);
+    --section: clamp(110px, 14vw, 200px);
+
+    /* Bentuk */
+    --pill: 75px;
+
+    /* Gerakan */
+    --ease: cubic-bezier(.19, 1, .22, 1);
+    --slow: 1.25s;
+    --mid: .8s;
+    --fast: .4s;
+}

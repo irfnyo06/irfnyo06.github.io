@@ -1,0 +1,51 @@
+# Portfolio Irfan Hakimi
+
+Laman portfolio statik: HTML, CSS dan JavaScript biasa, tanpa build. Gaya diilhamkan oleh monopo.vn.
+
+## Struktur fail
+
+```
+New folder/
+├── index.html                 Semua kandungan laman
+├── README.md
+└── assets/
+    ├── css/
+    │   ├── tokens.css         Warna, saiz teks, jarak, gerakan
+    │   ├── base.css           Reset, tipografi, animasi masuk
+    │   ├── components.css     Kursor, header, butang pil, lencana, cincin 3D
+    │   └── sections.css       Hero, kerja, manifesto, tiang, galeri, tentang, hubungi
+    ├── js/
+    │   ├── hero-shader.js     Latar cecair + bebola kaca di hero (WebGL)
+    │   └── main.js            Skrol licin, animasi, manifesto, galeri, kursor
+    └── img/
+        ├── irfan.jpg          Foto profil (bahagian About)
+        ├── irfan-floor.jpg    Gambar penuh (bahagian Approach)
+        ├── irfan-standing.jpg Galeri jubin
+        └── projects/          Tangkapan skrin projek
+            ├── firodos-rally.jpg … firodos-rally-4.jpg
+            ├── laserar.jpg, laserar-2.jpg, laserar-3.jpg
+            └── duit.jpg, duit-2.jpg
+```
+
+Pustaka luar (CDN): fon Poppins (Google Fonts) dan Lenis untuk skrol licin. Kalau tiada internet, laman tetap jalan dengan skrol biasa.
+
+## Cara jalankan
+
+Buka melalui server:
+
+- XAMPP: hidupkan Apache, buka `http://localhost/New%20folder/`
+- Atau: `C:\xampp\php\php.exe -S localhost:8080` dalam folder ini, buka `http://localhost:8080/`
+
+## Letak gambar
+
+| Gambar | Simpan sebagai | Kemudian |
+|---|---|---|
+| Foto anda | `assets/img/irfan.jpg` | Keluar sendiri di bahagian Tentang |
+| LaserAR | `assets/img/projects/laserar.jpg`, `laserar-2.jpg`, `laserar-3.jpg` | Sudah ada (screenshot app daripada banner INNOCOM2026) |
+| Duit | `assets/img/projects/duit.jpg`, `duit-2.jpg` | Sudah ada (screenshot daripada duit-app-a2d78.web.app) |
+| Gambar penuh (bahagian Approach) | `assets/img/beyond.jpg` | Tukar `src` dalam `.beyond__media` |
+| Galeri jubin | mana-mana | Ganti `<figure class="tile ph …">` dengan `<figure class="tile"><img src="…" alt=""></figure>` |
+
+## Kemas kini teks
+
+Semua teks laman dalam Bahasa Inggeris, terus dalam `index.html`.
