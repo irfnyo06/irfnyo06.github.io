@@ -153,32 +153,6 @@
         if (lenis) setTimeout(() => lenis.resize(), 1300);
     });
 
-    /* ---------- Galeri projek: seret dengan tetikus ---------- */
-    $$('.case__gallery').forEach(g => {
-        let down = false, sx = 0, sl = 0, v = 0, lastX = 0, raf = 0;
-        g.addEventListener('pointerdown', e => {
-            if (e.pointerType !== 'mouse') return; // sentuh guna skrol asli
-            down = true; sx = lastX = e.clientX; sl = g.scrollLeft; v = 0; g.dataset.moved = '';
-            cancelAnimationFrame(raf); g.classList.add('is-drag');
-        });
-        addEventListener('pointermove', e => {
-            if (!down) return;
-            if (Math.abs(e.clientX - sx) > 6) g.dataset.moved = '1';
-            g.scrollLeft = sl - (e.clientX - sx);
-            v = e.clientX - lastX; lastX = e.clientX;
-        });
-        addEventListener('pointerup', () => {
-            if (!down) return;
-            down = false; g.classList.remove('is-drag');
-            (function glide() { // sambung dengan momentum
-                if (Math.abs(v) < 0.5) return;
-                g.scrollLeft -= v; v *= 0.92; raf = requestAnimationFrame(glide);
-            })();
-        });
-        // Roda mendatar (trackpad) sahaja; roda menegak terus skrol laman
-        g.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.stopPropagation(); }, { passive: true });
-    });
-
     /* ---------- Lightbox: tekan gambar projek untuk lihat besar ---------- */
     const lb = document.createElement('div');
     lb.className = 'lightbox';
@@ -232,23 +206,85 @@
         if (Math.abs(dx) > 50) lbShow(lbIdx + (dx < 0 ? 1 : -1));
     });
 
-    $$('.case').forEach(c => {
-        const g = $('.case__gallery', c);
-        const figs = g ? $$('figure', g) : [];
-        const list = figs.map(f => ({ src: $('img', f).getAttribute('src'), cap: ($('figcaption', f) || {}).textContent }));
-        figs.forEach((f, i) => {
-            f.dataset.cursor = 'View';
-            f.addEventListener('click', () => { if (g.dataset.moved) return; lbOpen(list, i); });
-        });
-        // Gambar utama tanpa link: buka gambar utama diikuti galeri
-        const hero = $('.case__hero[data-lightbox]', c);
-        if (hero) {
-            const img = $('img', hero);
-            const all = [{ src: img.getAttribute('src'), cap: img.alt }].concat(list);
-            const open = () => lbOpen(all, 0);
-            hero.addEventListener('click', open);
-            hero.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    /* ---------- Slider gambar projek ---------- */
+    $$('[data-slider]').forEach(sl => {
+        const vp = $('.slider__viewport', sl), track = $('.slider__track', sl);
+        const slides = $$('.slider__slide', sl);
+        const count = $('.slider__count', sl), cap = $('.slider__cap', sl);
+        const prog = $('.slider__progress', sl), bar = $('i', prog);
+        const n = slides.length, pad = v => String(v).padStart(2, '0');
+        const list = slides.map(f => ({ src: $('img', f).getAttribute('src'), cap: $('figcaption', f).textContent }));
+        const DUR = 5000;
+        let idx = 0, timer = 0, inView = false, hover = false;
+
+        // Anak panah dan bar kemajuan duduk dalam kawasan gambar
+        vp.append($('.slider__prev', sl), $('.slider__next', sl), prog);
+
+        function go(i, user) {
+            idx = (i + n) % n;
+            track.style.transform = `translateX(${-idx * 100}%)`;
+            slides.forEach((f, k) => { f.classList.toggle('is-active', k === idx); f.setAttribute('aria-hidden', String(k !== idx)); });
+            count.textContent = `${pad(idx + 1)} / ${pad(n)}`;
+            cap.classList.add('is-swap');
+            setTimeout(() => { cap.textContent = list[idx].cap; cap.classList.remove('is-swap'); }, 200);
+            // Muat gambar seterusnya lebih awal
+            const nx = $('img', slides[(idx + 1) % n]); if (nx.loading === 'lazy') nx.loading = 'eager';
+            if (user) restart(); else run();
         }
+        function stop() { clearTimeout(timer); bar.classList.remove('is-run'); bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; }
+        function run() {
+            stop();
+            if (reduce || !inView || hover || n < 2 || document.documentElement.classList.contains('lb-lock')) return;
+            void bar.offsetWidth; bar.style.transition = ''; bar.style.transform = '';
+            bar.style.setProperty('--dur', DUR + 'ms'); bar.classList.add('is-run');
+            timer = setTimeout(() => go(idx + 1), DUR);
+        }
+        const restart = run;
+
+        $('.slider__prev', sl).addEventListener('click', () => go(idx - 1, true));
+        $('.slider__next', sl).addEventListener('click', () => go(idx + 1, true));
+        $('[data-view]', sl).addEventListener('click', () => lbOpen(list, idx));
+        sl.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; stop(); } });
+        sl.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = false; run(); } });
+        sl.tabIndex = -1;
+        sl.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight') go(idx + 1, true);
+            else if (e.key === 'ArrowLeft') go(idx - 1, true);
+        });
+        new IntersectionObserver(es => { inView = es[0].isIntersecting; run(); }, { threshold: 0.35 }).observe(sl);
+
+        // Seret / leret ke tepi; tekan tanpa seret = lihat gambar
+        let down = false, sx = 0, sy = 0, dx = 0, horiz = null;
+        vp.addEventListener('pointerdown', e => {
+            if (e.target.closest('.slider__arrow') || e.button > 0) return;
+            down = true; sx = e.clientX; sy = e.clientY; dx = 0; horiz = null;
+        });
+        addEventListener('pointermove', e => {
+            if (!down) return;
+            const mx = e.clientX - sx, my = e.clientY - sy;
+            if (horiz === null && (Math.abs(mx) > 6 || Math.abs(my) > 6)) {
+                horiz = Math.abs(mx) > Math.abs(my);
+                if (horiz) { sl.classList.add('is-drag'); stop(); }
+            }
+            if (!horiz) return;
+            dx = mx;
+            track.style.transform = `translateX(calc(${-idx * 100}% + ${dx}px))`;
+        });
+        addEventListener('pointerup', () => {
+            if (!down) return;
+            down = false;
+            if (horiz) {
+                sl.classList.remove('is-drag');
+                const w = vp.offsetWidth;
+                if (Math.abs(dx) > Math.min(90, w * .15)) go(idx + (dx < 0 ? 1 : -1), true); else go(idx, true);
+            } else if (horiz === null) {
+                lbOpen(list, idx); // ketik biasa
+            }
+            horiz = null;
+        });
+        addEventListener('pointercancel', () => { if (down) { down = false; sl.classList.remove('is-drag'); go(idx, true); } });
+
+        go(0);
     });
 
     // Gambar lain: foto diri dan galeri jubin
