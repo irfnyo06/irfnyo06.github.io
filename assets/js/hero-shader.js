@@ -132,7 +132,10 @@
 
             /* Bawah memudar ke hitam, bijian filem, intro */
             col *= mix(0.2, 1.0, smoothstep(0.0, 0.4, uv.y));
-            col += (hash(gl_FragCoord.xy + fract(uClock) * 91.0) - 0.5) * 0.08;
+            /* Bijian halus setiap piksel, juga menghilangkan jalur warna (banding) */
+            float g1 = hash(gl_FragCoord.xy + fract(uClock * 7.0) * 91.0);
+            float g2 = hash(gl_FragCoord.xy * 1.37 + fract(uClock * 5.0) * 53.0);
+            col += (g1 + g2 - 1.0) * 0.06;
             col *= uPresence;
             gl_FragColor = vec4(col, 1.0);
         }`;
@@ -177,7 +180,7 @@
     function resize() {
         const rect = canvas.getBoundingClientRect();
         view.w = Math.max(1, rect.width); view.h = Math.max(1, rect.height);
-        const dpr = Math.min(window.devicePixelRatio || 1, 2) * 0.6;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         canvas.width = Math.max(1, Math.floor(view.w * dpr));
         canvas.height = Math.max(1, Math.floor(view.h * dpr));
         gl.viewport(0, 0, canvas.width, canvas.height);
