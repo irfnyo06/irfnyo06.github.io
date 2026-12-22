@@ -269,3 +269,20 @@ a.proj__media:hover img { transform: scale(1.025); }
     .proj__about, .proj__side { grid-column: auto; grid-row: auto; }
     .proj__stats { gap: 10px; }
 }
+
+/* Manifesto: teks + potret */
+.manifesto__grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(260px, 30vw, 460px); gap: clamp(40px, 6vw, 110px); align-items: center; }
+.manifesto__grid .manifesto__text { font-size: clamp(40px, 5.6vw, 92px); }
+.manifesto__photo { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 22px; background: #111; }
+.manifesto__photo img { position: absolute; left: 0; top: 0; width: 100%; height: 125%; object-fit: cover; object-position: 50% 30%; transform: translateY(var(--py, -8%)); will-change: transform; }
+.manifesto__photo figcaption { position: absolute; left: 18px; bottom: 16px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.78); }
+.js .rv-clip::after { content: ''; position: absolute; inset: 0; background: #000; transform-origin: 50% 0; transition: transform 1.3s var(--ease); }
+.js .rv-clip.in::after { transform: scaleY(0); }
+.js .rv-clip img { scale: 1.12; transition: scale 1.8s var(--ease); }
+.js .rv-clip.in img { scale: 1; }
+@media (max-width: 860px) {
+    .manifesto__grid { grid-template-columns: 1fr; }
+    .manifesto__grid .manifesto__text { font-size: var(--t-manifesto); }
+    .manifesto__photo { width: min(100%, 420px); margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .js .rv-clip::after { display: none; } .js .rv-clip img { scale: 1; } }
