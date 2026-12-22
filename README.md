@@ -2,10 +2,12 @@
 
 Laman portfolio statik: HTML, CSS dan JavaScript biasa, tanpa build. Gaya diilhamkan oleh monopo.vn.
 
+Laman: https://irfnyo06.github.io/portfolio/ · Repo: https://github.com/irfnyo06/portfolio
+
 ## Struktur fail
 
 ```
-New folder/
+Portfolio/
 ├── index.html                 Semua kandungan laman
 ├── README.md
 └── assets/
@@ -38,7 +40,7 @@ Pustaka luar (CDN): fon Poppins (Google Fonts) dan Lenis untuk skrol licin. Kala
 
 Buka melalui server:
 
-- XAMPP: hidupkan Apache, buka `http://localhost/New%20folder/`
+- XAMPP: hidupkan Apache, buka `http://localhost/Portfolio/`
 - Atau: `C:\xampp\php\php.exe -S localhost:8080` dalam folder ini, buka `http://localhost:8080/`
 
 ## Letak gambar
