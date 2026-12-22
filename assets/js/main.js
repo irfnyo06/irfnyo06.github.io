@@ -92,6 +92,8 @@
 
     /* ---------- Parallax dan galeri jubin ---------- */
     const parallax = $$('.work__media, [data-parallax]');
+    const rows = $$('.tiles__row');
+    const tiles = $('.tiles');
 
     function frame() {
         const vh = innerHeight;
@@ -104,6 +106,16 @@
                 const amt = el.hasAttribute('data-parallax') ? 10 : 6;
                 el.style.setProperty('--py', (-amt + p * amt * -0.9).toFixed(2) + '%');
             });
+            if (tiles) {
+                const r = tiles.getBoundingClientRect();
+                if (r.bottom > 0 && r.top < vh) {
+                    const p = (vh - r.top) / (vh + r.height); // 0..1
+                    rows.forEach(row => {
+                        const sp = parseFloat(row.dataset.speed) || 1;
+                        row.style.setProperty('--tx', ((p - 0.5) * 22 * sp).toFixed(2) + 'vw');
+                    });
+                }
+            }
         }
     }
 

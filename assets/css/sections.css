@@ -80,6 +80,13 @@
 .beyond__row .pill { flex: none; }
 
 /* ---------- Galeri jubin berputar ---------- */
+.tiles { position: relative; height: clamp(420px, 70vw, 760px); overflow: hidden; }
+.tiles__inner { position: absolute; left: 50%; top: 50%; width: 220vw; transform: translate(-50%, -50%) rotate(-45deg); display: grid; gap: clamp(28px, 3vw, 44px); }
+.tiles__row { display: flex; align-items: flex-start; gap: clamp(28px, 3vw, 44px); justify-content: center; transform: translateX(var(--tx, 0)); will-change: transform; }
+.tile { flex: none; width: clamp(200px, 26vw, 380px); aspect-ratio: 1; overflow: hidden; background: #0d0d0d; }
+.tile img { width: 100%; height: 100%; object-fit: cover; transform: rotate(45deg) scale(1.45); }
+.tile.ph { width: clamp(200px, 26vw, 380px); height: auto; padding: 24px; justify-content: center; align-items: center; }
+.tile.ph small { transform: rotate(45deg); font-size: 13px; }
 
 /* ---------- Tentang / profil ---------- */
 .about__title { font-size: var(--t-h2); font-weight: 400; line-height: 1.04; letter-spacing: -.03em; margin-bottom: clamp(70px, 9vw, 130px); }
@@ -287,22 +294,3 @@ a.proj__media:hover img { transform: scale(1.025); }
 }
 @media (prefers-reduced-motion: reduce) { .js .rv-clip::after { display: none; } .js .rv-clip img { scale: 1; } }
 
-
-/* Moments: tiga gambar sebenar, susunan editorial */
-.moments__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: clamp(40px, 5vw, 72px); }
-.moments__title { font-size: var(--t-h2); font-weight: 400; line-height: 1.04; letter-spacing: -.03em; }
-.moments__grid { display: grid; grid-template-columns: 1fr .78fr 1.45fr; gap: clamp(16px, 2.2vw, 32px); align-items: end; }
-.moment { margin: 0; }
-.moment__img { position: relative; overflow: hidden; border-radius: 18px; background: #111; }
-.moment--booth .moment__img { aspect-ratio: 3 / 4; }
-.moment--team .moment__img { aspect-ratio: 9 / 16; }
-.moment--stage .moment__img { aspect-ratio: 3 / 2; }
-.moment__img img { position: absolute; left: 0; top: 0; width: 100%; height: 125%; object-fit: cover; transform: translateY(var(--py, -10%)); will-change: transform; }
-.moment--team .moment__img img { object-position: 50% 30%; }
-.moment figcaption { display: flex; gap: 12px; margin-top: 14px; font-size: 13px; color: var(--gray); }
-.moment figcaption span { color: var(--white); font-weight: 500; }
-@media (max-width: 860px) {
-    .moments__grid { grid-template-columns: 1fr 1fr; align-items: start; }
-    .moment--team .moment__img { aspect-ratio: 3 / 4; }
-    .moment--stage { grid-column: 1 / -1; }
-}
