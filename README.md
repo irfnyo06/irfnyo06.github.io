@@ -22,7 +22,8 @@ New folder/
         ├── irfan-floor.jpg    Gambar penuh (bahagian Approach)
         ├── irfan-standing.jpg Galeri jubin
         └── projects/          Tangkapan skrin projek
-            ├── laserar-wide.jpg, duit-wide.jpg   Gambar utama kajian kes (16:9)
+            ├── banner-laserar.jpg, banner-firodos.jpg, banner-duit.jpg   Banner kad projek (karusel Work)
+            ├── laserar-wide.jpg, duit-wide.jpg   Gambar lebar (simpanan)
             ├── laserar*.jpg, duit*.jpg, firodos-rally*.jpg   Gambar segi empat (galeri jubin)
             ├── laserar/   Skrin app LaserAR satu demi satu (galeri seret)
             ├── duit/      Skrin app Duit satu demi satu

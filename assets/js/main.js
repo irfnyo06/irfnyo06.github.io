@@ -158,155 +158,72 @@
         if (lenis) setTimeout(() => lenis.resize(), 1300);
     });
 
-    /* ---------- Lightbox: tekan gambar projek untuk lihat besar ---------- */
-    const lb = document.createElement('div');
-    lb.className = 'lightbox';
-    lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Image viewer');
-    lb.innerHTML = '<button class="lightbox__close" aria-label="Close">×</button>' +
-        '<button class="lightbox__nav lightbox__prev" aria-label="Previous image">←</button>' +
-        '<figure class="lightbox__fig"><img alt=""><figcaption></figcaption></figure>' +
-        '<button class="lightbox__nav lightbox__next" aria-label="Next image">→</button>' +
-        '<p class="lightbox__count"></p>';
-    document.body.appendChild(lb);
-    const lbImg = $('img', lb), lbCap = $('figcaption', lb), lbCount = $('.lightbox__count', lb);
-    let lbList = [], lbIdx = 0, lbReturn = null;
+    /* ---------- Karusel projek: seret / leret ke projek lain ---------- */
+    const rail = $('[data-rail]');
+    if (rail) {
+        const cards = $$('.proj', rail);
+        const countEl = $('.work__count b');
+        const dots = $$('.work__dots [data-go]');
+        const arrows = $$('.work__arrow');
+        let cur = 0;
 
-    function lbShow(i) {
-        lbIdx = (i + lbList.length) % lbList.length;
-        const it = lbList[lbIdx];
-        lbImg.src = it.src; lbImg.alt = it.cap || '';
-        lbCap.textContent = it.cap || '';
-        lbCount.textContent = `${lbIdx + 1} / ${lbList.length}`;
-        lb.classList.toggle('is-single', lbList.length < 2);
-    }
-    function lbOpen(list, i) {
-        lbList = list; lbReturn = document.activeElement;
-        lbShow(i); lb.classList.add('is-open');
-        document.documentElement.classList.add('lb-lock');
-        if (lenis) lenis.stop();
-        $('.lightbox__close', lb).focus();
-    }
-    function lbClose() {
-        lb.classList.remove('is-open');
-        document.documentElement.classList.remove('lb-lock');
-        if (lenis) lenis.start();
-        if (lbReturn) lbReturn.focus();
-    }
-    $('.lightbox__close', lb).addEventListener('click', lbClose);
-    $('.lightbox__prev', lb).addEventListener('click', () => lbShow(lbIdx - 1));
-    $('.lightbox__next', lb).addEventListener('click', () => lbShow(lbIdx + 1));
-    lb.addEventListener('click', e => { if (e.target === lb) lbClose(); });
-    addEventListener('keydown', e => {
-        if (!lb.classList.contains('is-open')) return;
-        if (e.key === 'Escape') lbClose();
-        else if (e.key === 'ArrowRight') lbShow(lbIdx + 1);
-        else if (e.key === 'ArrowLeft') lbShow(lbIdx - 1);
-    });
-    // Leret di telefon
-    let tx = null;
-    lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
-    lb.addEventListener('touchend', e => {
-        if (tx === null) return;
-        const dx = e.changedTouches[0].clientX - tx; tx = null;
-        if (Math.abs(dx) > 50) lbShow(lbIdx + (dx < 0 ? 1 : -1));
-    });
-
-    /* ---------- Slider gambar projek ---------- */
-    $$('[data-slider]').forEach(sl => {
-        const vp = $('.slider__viewport', sl), track = $('.slider__track', sl);
-        const slides = $$('.slider__slide', sl);
-        const count = $('.slider__count', sl), cap = $('.slider__cap', sl);
-        const prog = $('.slider__progress', sl), bar = $('i', prog);
-        const n = slides.length, pad = v => String(v).padStart(2, '0');
-        const list = slides.map(f => ({ src: $('img', f).getAttribute('src'), cap: $('figcaption', f).textContent }));
-        const DUR = 5000;
-        let idx = 0, timer = 0, inView = false, hover = false;
-
-        // Anak panah dan bar kemajuan duduk dalam kawasan gambar
-        vp.append($('.slider__prev', sl), $('.slider__next', sl), prog);
-
-        function go(i, user) {
-            idx = (i + n) % n;
-            track.style.transform = `translateX(${-idx * 100}%)`;
-            slides.forEach((f, k) => { f.classList.toggle('is-active', k === idx); f.setAttribute('aria-hidden', String(k !== idx)); });
-            count.textContent = `${pad(idx + 1)} / ${pad(n)}`;
-            cap.classList.add('is-swap');
-            setTimeout(() => { cap.textContent = list[idx].cap; cap.classList.remove('is-swap'); }, 200);
-            // Muat gambar seterusnya lebih awal
-            const nx = $('img', slides[(idx + 1) % n]); if (nx.loading === 'lazy') nx.loading = 'eager';
-            if (user) restart(); else run();
+        const cardLeft = i => cards[i].offsetLeft - parseFloat(getComputedStyle(rail).paddingLeft);
+        const goTo = i => {
+            i = Math.max(0, Math.min(cards.length - 1, i));
+            rail.scrollTo({ left: cardLeft(i), behavior: reduce ? 'auto' : 'smooth' });
+        };
+        function update() {
+            // Kad paling dekat dengan tepi kiri ialah kad semasa
+            let best = 0, bd = Infinity;
+            cards.forEach((c, i) => { const d = Math.abs(cardLeft(i) - rail.scrollLeft); if (d < bd) { bd = d; best = i; } });
+            if (best === cur && countEl.dataset.init) return;
+            cur = best; countEl.dataset.init = '1';
+            countEl.textContent = String(cur + 1).padStart(2, '0');
+            cards.forEach((c, i) => c.classList.toggle('is-current', i === cur));
+            dots.forEach((d, i) => d.setAttribute('aria-selected', String(i === cur)));
+            arrows[0].disabled = cur === 0;
+            arrows[1].disabled = cur === cards.length - 1;
         }
-        function stop() { clearTimeout(timer); bar.classList.remove('is-run'); bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; }
-        function run() {
-            stop();
-            if (reduce || !inView || hover || n < 2 || document.documentElement.classList.contains('lb-lock')) return;
-            void bar.offsetWidth; bar.style.transition = ''; bar.style.transform = '';
-            bar.style.setProperty('--dur', DUR + 'ms'); bar.classList.add('is-run');
-            timer = setTimeout(() => go(idx + 1), DUR);
-        }
-        const restart = run;
-
-        $('.slider__prev', sl).addEventListener('click', () => go(idx - 1, true));
-        $('.slider__next', sl).addEventListener('click', () => go(idx + 1, true));
-        $('[data-view]', sl).addEventListener('click', () => lbOpen(list, idx));
-        sl.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; stop(); } });
-        sl.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = false; run(); } });
-        sl.tabIndex = -1;
-        sl.addEventListener('keydown', e => {
-            if (e.key === 'ArrowRight') go(idx + 1, true);
-            else if (e.key === 'ArrowLeft') go(idx - 1, true);
+        let tick = 0;
+        rail.addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(update); }, { passive: true });
+        addEventListener('resize', update);
+        arrows.forEach(b => b.addEventListener('click', () => goTo(cur + +b.dataset.dir)));
+        dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.go)));
+        rail.tabIndex = 0;
+        rail.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight') { e.preventDefault(); goTo(cur + 1); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(cur - 1); }
         });
-        new IntersectionObserver(es => { inView = es[0].isIntersecting; run(); }, { threshold: 0.35 }).observe(sl);
 
-        // Seret / leret ke tepi; tekan tanpa seret = lihat gambar
-        let down = false, sx = 0, sy = 0, dx = 0, horiz = null;
-        vp.addEventListener('pointerdown', e => {
-            if (e.target.closest('.slider__arrow') || e.button > 0) return;
-            down = true; sx = e.clientX; sy = e.clientY; dx = 0; horiz = null;
+        // Seret dengan tetikus (sentuh guna skrol asli)
+        let down = false, sx = 0, sl = 0, moved = false;
+        rail.addEventListener('pointerdown', e => {
+            if (e.pointerType !== 'mouse' || e.button > 0) return;
+            down = true; moved = false; sx = e.clientX; sl = rail.scrollLeft;
         });
         addEventListener('pointermove', e => {
             if (!down) return;
-            const mx = e.clientX - sx, my = e.clientY - sy;
-            if (horiz === null && (Math.abs(mx) > 6 || Math.abs(my) > 6)) {
-                horiz = Math.abs(mx) > Math.abs(my);
-                if (horiz) { sl.classList.add('is-drag'); stop(); }
-            }
-            if (!horiz) return;
-            dx = mx;
-            track.style.transform = `translateX(calc(${-idx * 100}% + ${dx}px))`;
+            const dx = e.clientX - sx;
+            if (!moved && Math.abs(dx) > 6) { moved = true; rail.classList.add('is-drag'); }
+            if (moved) rail.scrollLeft = sl - dx;
         });
-        addEventListener('pointerup', () => {
+        addEventListener('pointerup', e => {
             if (!down) return;
             down = false;
-            if (horiz) {
-                sl.classList.remove('is-drag');
-                const w = vp.offsetWidth;
-                if (Math.abs(dx) > Math.min(90, w * .15)) go(idx + (dx < 0 ? 1 : -1), true); else go(idx, true);
-            } else if (horiz === null) {
-                lbOpen(list, idx); // ketik biasa
-            }
-            horiz = null;
+            if (!moved) return;
+            rail.classList.remove('is-drag');
+            const dx = e.clientX - sx;
+            // Lepas: pergi ke kad seterusnya kalau seret cukup jauh
+            const start = cards.findIndex((c, i) => Math.abs(cardLeft(i) - sl) < 4);
+            const from = start < 0 ? cur : start;
+            goTo(Math.abs(dx) > 80 ? from + (dx < 0 ? 1 : -1) : from);
         });
-        addEventListener('pointercancel', () => { if (down) { down = false; sl.classList.remove('is-drag'); go(idx, true); } });
+        // Elak klik pada link selepas seret
+        rail.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+        // Roda mendatar (trackpad) skrol karusel; roda menegak terus skrol laman
+        rail.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.stopPropagation(); }, { passive: true });
 
-        go(0);
-    });
-
-    // Gambar lain: foto diri dan galeri jubin
-    const makeViewable = (el, list, i) => {
-        el.dataset.cursor = 'View';
-        el.setAttribute('role', 'button'); el.tabIndex = 0;
-        el.style.cursor = 'pointer';
-        el.addEventListener('click', () => lbOpen(list, i));
-        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lbOpen(list, i); } });
-    };
-    const photos = $$('.beyond__media, .profile__photo, .contact__photo').filter(el => $('img', el));
-    const photoList = photos.map(el => ({ src: $('img', el).getAttribute('src'), cap: $('img', el).alt }));
-    photos.forEach((el, i) => makeViewable(el, photoList, i));
-
-    const tileEls = $$('.tile').filter(t => $('img', t));
-    const tileSrcs = [...new Set(tileEls.map(t => $('img', t).getAttribute('src')))];
-    const tileList = tileSrcs.map(src => ({ src, cap: '' }));
-    tileEls.forEach(t => makeViewable(t, tileList, tileSrcs.indexOf($('img', t).getAttribute('src'))));
+        update();
+    }
 
 })();

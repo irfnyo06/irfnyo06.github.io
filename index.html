@@ -12,10 +12,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/css/tokens.css?v=20261222c">
-<link rel="stylesheet" href="assets/css/base.css?v=20261222c">
-<link rel="stylesheet" href="assets/css/components.css?v=20261222c">
-<link rel="stylesheet" href="assets/css/sections.css?v=20261222c">
+<link rel="stylesheet" href="assets/css/tokens.css?v=20261222d">
+<link rel="stylesheet" href="assets/css/base.css?v=20261222d">
+<link rel="stylesheet" href="assets/css/components.css?v=20261222d">
+<link rel="stylesheet" href="assets/css/sections.css?v=20261222d">
 </head>
 <body>
 
@@ -58,171 +58,108 @@
     <!-- ============ WORK ============ -->
     <section id="work" class="section work">
         <div class="container">
-            <p class="label rv"><span class="arrow">→</span> Selected work</p>
-            <h2 class="work__heading rv-mask"><span class="mask"><span>Three projects,</span></span> <span class="mask"><span>three kinds of software.</span></span></h2>
-
-            <!-- 01 LaserAR -->
-            <article class="case" id="laserar">
-                <header class="case__head rv">
-                    <span class="case__no">01</span>
-                    <h3 class="case__title">LaserAR</h3>
-                    <p class="case__kicker">Mobile AR ordering system · Final year project</p>
-                </header>
-                <div class="slider" data-slider aria-roledescription="carousel" aria-label="laserar images">
-                    <div class="slider__viewport" data-cursor="Drag">
-                        <div class="slider__track">
-                        <figure class="slider__slide"><img src="assets/img/projects/laserar-wide.jpg" alt="Five LaserAR screens: sign in, product catalogue, live AR preview, AR frame preview and order tracking" draggable="false"><figcaption>Five key screens</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/laserar/catalog.jpg" alt="Product catalogue" fetchpriority="low" decoding="async" draggable="false"><figcaption>Product catalogue</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/laserar/ar.jpg" alt="Live AR on a real wall" fetchpriority="low" decoding="async" draggable="false"><figcaption>Live AR on a real wall</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/laserar/preview.jpg" alt="AR preview with true size" fetchpriority="low" decoding="async" draggable="false"><figcaption>AR preview with true size</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/laserar/pay.jpg" alt="ToyyibPay payment" fetchpriority="low" decoding="async" draggable="false"><figcaption>ToyyibPay payment</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/laserar/track.jpg" alt="Order tracking" fetchpriority="low" decoding="async" draggable="false"><figcaption>Order tracking</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/laserar/login.jpg" alt="Sign in" fetchpriority="low" decoding="async" draggable="false"><figcaption>Sign in</figcaption></figure>
-                        </div>
-                    </div>
-                    <button class="slider__arrow slider__prev" type="button" aria-label="Previous image" data-cursor="Prev">←</button>
-                    <button class="slider__arrow slider__next" type="button" aria-label="Next image" data-cursor="Next">→</button>
-                    <div class="slider__bar">
-                        <p class="slider__info"><span class="slider__count">01 / 07</span><span class="slider__cap">Five key screens</span></p>
-                        <div class="slider__actions">
-                            <button class="slider__btn" type="button" data-view data-cursor="View"><span>View image</span><span class="arrow">⤢</span></button>
-                        </div>
-                    </div>
-                    <div class="slider__progress"><i></i></div>
+            <div class="work__top">
+                <div>
+                    <p class="label rv"><span class="arrow">→</span> Selected work</p>
+                    <h2 class="work__heading rv-mask"><span class="mask"><span>Three projects,</span></span> <span class="mask"><span>three kinds of software.</span></span></h2>
                 </div>
-                <div class="case__body">
-                    <div class="case__text rv">
-                        <p class="case__lead">NZ LaserWork Creation took every order by WhatsApp. Orders went missing, customers could not see a design on their wall before buying, and every price was a manual quote.</p>
-                        <p class="case__p">LaserAR replaces that with one connected mobile app. Customers browse the catalogue or upload their own design, place it on their own wall in real time with markerless AR, and get a price worked out from the size and material. They pay through ToyyibPay and follow each order from submitted to delivered. Staff and admin have their own screens for orders, quotations, production and stock.</p>
-                        <ul class="case__features">
-                            <li>Live AR wall preview at true size</li>
-                            <li>Automatic price by size and material</li>
-                            <li>Secure online payment via ToyyibPay</li>
-                            <li>Real-time order tracking</li>
-                            <li>Customer, staff and admin roles</li>
-                            <li>Built with Agile, in sprints</li>
-                        </ul>
-                        <p class="work__award"><span class="dot"></span><span>Gold Medal, INNOCOM2026 (Top 3 Best Project)</span></p>
+                <div class="work__nav rv">
+                    <p class="work__count"><b>01</b> / 03</p>
+                    <button class="work__arrow" type="button" data-dir="-1" aria-label="Previous project" data-cursor="Prev">←</button>
+                    <button class="work__arrow" type="button" data-dir="1" aria-label="Next project" data-cursor="Next">→</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="work__rail" data-rail data-cursor="Drag" aria-roledescription="carousel" aria-label="Projects">
+            <!-- 01 LaserAR -->
+            <article class="proj" id="laserar" aria-label="1 of 3: LaserAR">
+                <div class="proj__media">
+                    <img src="assets/img/projects/banner-laserar.jpg" alt="LaserAR screens: product catalogue, live AR on a wall, AR preview and order tracking" draggable="false">
+                </div>
+                <div class="proj__info">
+                    <div class="proj__id">
+                        <span class="proj__no">01</span>
+                        <h3 class="proj__title">LaserAR</h3>
+                        <p class="proj__kicker">Mobile AR ordering system · Final year project · 2026</p>
+                        <p class="proj__award"><span>★</span> Gold Medal, INNOCOM2026 · Top 3 Best Project</p>
                     </div>
-                    <dl class="case__meta rv">
-                        <div><dt>Year</dt><dd>2026</dd></div>
-                        <div><dt>Role</dt><dd>Developer, team of three</dd></div>
-                        <div><dt>Client</dt><dd>NZ LaserWork Creation</dd></div>
-                        <div><dt>Stack</dt><dd>Flutter, Dart, Firebase Auth, Cloud Firestore, model-viewer AR, ToyyibPay, Blender 3D models</dd></div>
-                    </dl>
+                    <div class="proj__about">
+                        <p class="proj__desc">NZ LaserWork Creation took every order by WhatsApp. LaserAR replaces that with one mobile app: customers place a laser-cut design on their own wall with live AR, get a price worked out from size and material, pay through ToyyibPay and track the order until it is delivered.</p>
+                        <ul class="proj__stats">
+                            <li><b>Live</b><span>AR wall preview</span></li>
+                            <li><b>3</b><span>user roles</span></li>
+                            <li><b>Team</b><span>of three, Agile</span></li>
+                        </ul>
+                    </div>
+                    <div class="proj__side">
+                        <p class="proj__stack"><span>Flutter</span><span>Dart</span><span>Firebase</span><span>model-viewer AR</span><span>ToyyibPay</span><span>Blender</span></p>
+                        <a class="proj__btn" href="#contact" data-cursor="Ask"><span>Ask for a demo</span><span class="arrow">→</span></a>
+                    </div>
                 </div>
             </article>
 
             <!-- 02 Firodos Rally -->
-            <article class="case" id="firodos">
-                <header class="case__head rv">
-                    <span class="case__no">02</span>
-                    <h3 class="case__title">Firodos Rally</h3>
-                    <p class="case__kicker">3D rally game in the browser · Personal project</p>
-                </header>
-                <div class="slider" data-slider aria-roledescription="carousel" aria-label="firodos images">
-                    <div class="slider__viewport" data-cursor="Drag">
-                        <div class="slider__track">
-                        <figure class="slider__slide"><img src="assets/img/projects/firodos-rally.jpg" alt="Firodos Rally main menu with a rally car at the start arch" draggable="false"><figcaption>Main menu</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/firodos/forest.jpg" alt="Central Europe forest stage" fetchpriority="low" decoding="async" draggable="false"><figcaption>Central Europe forest stage</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/firodos/night.jpg" alt="Hockenheim at night, snowfall and northern lights" fetchpriority="low" decoding="async" draggable="false"><figcaption>Hockenheim at night, snowfall and northern lights</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/firodos/winter.jpg" alt="Watkins Glen in falling snow" fetchpriority="low" decoding="async" draggable="false"><figcaption>Watkins Glen in falling snow</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/firodos/south.jpg" alt="Johannesburg, red dirt savanna" fetchpriority="low" decoding="async" draggable="false"><figcaption>Johannesburg, red dirt savanna</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/firodos/gulf.jpg" alt="Gulf desert" fetchpriority="low" decoding="async" draggable="false"><figcaption>Gulf desert</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/firodos/asia.jpg" alt="East Asia" fetchpriority="low" decoding="async" draggable="false"><figcaption>East Asia</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/firodos/italy.jpg" alt="Italy, Rally dei Colli" fetchpriority="low" decoding="async" draggable="false"><figcaption>Italy, Rally dei Colli</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/firodos/championship.jpg" alt="Championship: seven countries" fetchpriority="low" decoding="async" draggable="false"><figcaption>Championship: seven countries</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/firodos/stages.jpg" alt="Stage select with medal times" fetchpriority="low" decoding="async" draggable="false"><figcaption>Stage select with medal times</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/firodos/garage.jpg" alt="Garage: six cars, paint options" fetchpriority="low" decoding="async" draggable="false"><figcaption>Garage: six cars, paint options</figcaption></figure>
-                        </div>
+            <article class="proj" id="firodos" aria-label="2 of 3: Firodos Rally">
+                <a class="proj__media" href="https://irfnyo06.github.io/firodos-rally/" target="_blank" rel="noopener" data-cursor="Play" draggable="false">
+                    <img src="assets/img/projects/banner-firodos.jpg" alt="Firodos Rally: night snow stage, main menu and red dirt savanna stage" draggable="false">
+                </a>
+                <div class="proj__info">
+                    <div class="proj__id">
+                        <span class="proj__no">02</span>
+                        <h3 class="proj__title">Firodos Rally</h3>
+                        <p class="proj__kicker">3D rally game in the browser · Personal project · 2026</p>
+                        <p class="proj__award"><span>●</span> Free to play, no download</p>
                     </div>
-                    <button class="slider__arrow slider__prev" type="button" aria-label="Previous image" data-cursor="Prev">←</button>
-                    <button class="slider__arrow slider__next" type="button" aria-label="Next image" data-cursor="Next">→</button>
-                    <div class="slider__bar">
-                        <p class="slider__info"><span class="slider__count">01 / 11</span><span class="slider__cap">Main menu</span></p>
-                        <div class="slider__actions">
-                            <button class="slider__btn" type="button" data-view data-cursor="View"><span>View image</span><span class="arrow">⤢</span></button>
-                            <a class="slider__btn slider__btn--live" href="https://irfnyo06.github.io/firodos-rally/" target="_blank" rel="noopener" data-cursor="Play"><span>Play live</span><span class="arrow">↗</span></a>
-                        </div>
-                    </div>
-                    <div class="slider__progress"><i></i></div>
-                </div>
-                <div class="case__body">
-                    <div class="case__text rv">
-                        <p class="case__lead">A full rally game that opens in a browser tab. No download, no install: click the link and drive.</p>
-                        <p class="case__p">A championship of seven countries, from the forests of Central Europe to the snow of the Winter tour and the deserts of the Gulf. Each country has three stages traced from real circuit lines, on tarmac, gravel, red dirt, mud, sand, ice and snow. Rain, snow and night change the grip and the view. A co-driver reads pace notes, a ghost car replays your best run, and medals and credits unlock new cars and paint in the garage.</p>
-                        <ul class="case__features">
-                            <li>7 countries, 21 stages</li>
-                            <li>6 cars with paint options</li>
-                            <li>Rain, snow and night</li>
-                            <li>Co-driver pace notes</li>
-                            <li>Ghost car of your best run</li>
-                            <li>Keyboard, gamepad and touch</li>
+                    <div class="proj__about">
+                        <p class="proj__desc">A full rally game that opens in a browser tab. A championship across seven countries, on tarmac, gravel, red dirt, sand, ice and snow, with rain, snow and night. A co-driver reads pace notes, a ghost car replays your best run, and medals unlock new cars and paint.</p>
+                        <ul class="proj__stats">
+                            <li><b>7</b><span>countries</span></li>
+                            <li><b>21</b><span>stages</span></li>
+                            <li><b>6</b><span>cars</span></li>
                         </ul>
-                        <a href="https://irfnyo06.github.io/firodos-rally/" target="_blank" rel="noopener" class="case__cta" data-cursor="Play"><span>Play now</span><span class="arrow">↗</span></a>
                     </div>
-                    <dl class="case__meta rv">
-                        <div><dt>Year</dt><dd>2026</dd></div>
-                        <div><dt>Role</dt><dd>Solo developer</dd></div>
-                        <div><dt>Platform</dt><dd>Any modern browser, desktop and mobile</dd></div>
-                        <div><dt>Stack</dt><dd>Three.js, WebGL, Jolt Physics, Effekseer, JavaScript</dd></div>
-                    </dl>
+                    <div class="proj__side">
+                        <p class="proj__stack"><span>Three.js</span><span>WebGL</span><span>Jolt Physics</span><span>Effekseer</span><span>JavaScript</span></p>
+                        <a class="proj__btn proj__btn--live" href="https://irfnyo06.github.io/firodos-rally/" target="_blank" rel="noopener" data-cursor="Play"><span>Play live</span><span class="arrow">↗</span></a>
+                    </div>
                 </div>
             </article>
 
             <!-- 03 Duit -->
-            <article class="case" id="duit">
-                <header class="case__head rv">
-                    <span class="case__no">03</span>
-                    <h3 class="case__title">Duit</h3>
-                    <p class="case__kicker">Daily money tracker · Personal project</p>
-                </header>
-                <div class="slider" data-slider aria-roledescription="carousel" aria-label="duit images">
-                    <div class="slider__viewport" data-cursor="Drag">
-                        <div class="slider__track">
-                        <figure class="slider__slide"><img src="assets/img/projects/duit-wide.jpg" alt="Five Duit screens: accounts, entries, home, plan and reports" draggable="false"><figcaption>Five key screens</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/duit/home.jpg" alt="Home, amounts hidden" fetchpriority="low" decoding="async" draggable="false"><figcaption>Home, amounts hidden</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/duit/new.jpg" alt="New entry with receipt scan" fetchpriority="low" decoding="async" draggable="false"><figcaption>New entry with receipt scan</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/duit/entries.jpg" alt="Entries by month" fetchpriority="low" decoding="async" draggable="false"><figcaption>Entries by month</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/duit/plan.jpg" alt="Plan: payday and daily limit" fetchpriority="low" decoding="async" draggable="false"><figcaption>Plan: payday and daily limit</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/duit/reports.jpg" alt="Reports" fetchpriority="low" decoding="async" draggable="false"><figcaption>Reports</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/duit/accounts.jpg" alt="Cash, bank and e-wallet" fetchpriority="low" decoding="async" draggable="false"><figcaption>Cash, bank and e-wallet</figcaption></figure>
-                        <figure class="slider__slide" aria-hidden="true"><img src="assets/img/projects/duit/guide.jpg" alt="Built-in picture guide" fetchpriority="low" decoding="async" draggable="false"><figcaption>Built-in picture guide</figcaption></figure>
-                        </div>
+            <article class="proj" id="duit" aria-label="3 of 3: Duit">
+                <a class="proj__media" href="https://duit-app-a2d78.web.app" target="_blank" rel="noopener" data-cursor="Open" draggable="false">
+                    <img src="assets/img/projects/banner-duit.jpg" alt="Duit screens: home, entries, plan and reports with amounts hidden" draggable="false">
+                </a>
+                <div class="proj__info">
+                    <div class="proj__id">
+                        <span class="proj__no">03</span>
+                        <h3 class="proj__title">Duit</h3>
+                        <p class="proj__kicker">Daily money tracker · Personal project · 2026</p>
+                        <p class="proj__award"><span>●</span> Live, free to use</p>
                     </div>
-                    <button class="slider__arrow slider__prev" type="button" aria-label="Previous image" data-cursor="Prev">←</button>
-                    <button class="slider__arrow slider__next" type="button" aria-label="Next image" data-cursor="Next">→</button>
-                    <div class="slider__bar">
-                        <p class="slider__info"><span class="slider__count">01 / 08</span><span class="slider__cap">Five key screens</span></p>
-                        <div class="slider__actions">
-                            <button class="slider__btn" type="button" data-view data-cursor="View"><span>View image</span><span class="arrow">⤢</span></button>
-                            <a class="slider__btn slider__btn--live" href="https://duit-app-a2d78.web.app" target="_blank" rel="noopener" data-cursor="Open"><span>Go live</span><span class="arrow">↗</span></a>
-                        </div>
-                    </div>
-                    <div class="slider__progress"><i></i></div>
-                </div>
-                <div class="case__body">
-                    <div class="case__text rv">
-                        <p class="case__lead">Know where every ringgit goes. Duit is a money tracker built for the phone in your hand, made to be quicker than a notebook.</p>
-                        <p class="case__p">Record spending in a few taps, or snap a receipt and let on-device OCR fill in the amount. Cash, bank and e-wallet sit together in one total. Plan works out how much you can spend each day so the money lasts until payday, sets bills aside first and asks before you go over. Reports show where the money went and a spending calendar marks each day green or red. Amounts can be hidden with one tap and locked behind a fingerprint or password.</p>
-                        <ul class="case__features">
-                            <li>Receipt scanning with OCR</li>
-                            <li>Daily limit until payday</li>
-                            <li>Monthly bills and reminders</li>
-                            <li>Split bills, remind on WhatsApp</li>
-                            <li>Savings goals and reports</li>
-                            <li>Installable, works offline, EN and BM</li>
+                    <div class="proj__about">
+                        <p class="proj__desc">Know where every ringgit goes. Record spending in a few taps or snap a receipt and let OCR fill in the amount. Duit works out a daily limit that lasts until payday, sets bills aside first, splits bills with friends and shows where the money went.</p>
+                        <ul class="proj__stats">
+                            <li><b>OCR</b><span>receipt scanning</span></li>
+                            <li><b>PWA</b><span>phone and computer</span></li>
+                            <li><b>2</b><span>languages, EN and BM</span></li>
                         </ul>
-                        <a href="https://duit-app-a2d78.web.app" target="_blank" rel="noopener" class="case__cta" data-cursor="Open"><span>Open the app</span><span class="arrow">↗</span></a>
                     </div>
-                    <dl class="case__meta rv">
-                        <div><dt>Year</dt><dd>2026</dd></div>
-                        <div><dt>Role</dt><dd>Solo developer</dd></div>
-                        <div><dt>Platform</dt><dd>Android, iPhone and computer (PWA)</dd></div>
-                        <div><dt>Stack</dt><dd>JavaScript, Vite, Firebase, Firestore, Tailwind CSS, Tesseract.js. First version in Laravel and MySQL</dd></div>
-                    </dl>
+                    <div class="proj__side">
+                        <p class="proj__stack"><span>JavaScript</span><span>Vite</span><span>Firebase</span><span>Firestore</span><span>Tailwind CSS</span><span>Tesseract.js</span></p>
+                        <a class="proj__btn proj__btn--live" href="https://duit-app-a2d78.web.app" target="_blank" rel="noopener" data-cursor="Open"><span>Go live</span><span class="arrow">↗</span></a>
+                    </div>
                 </div>
             </article>
+        </div>
+
+        <div class="container">
+            <div class="work__dots rv" role="tablist" aria-label="Choose a project">
+                <button type="button" role="tab" aria-selected="true" data-go="0"><span>LaserAR</span></button>
+                <button type="button" role="tab" aria-selected="false" data-go="1"><span>Firodos Rally</span></button>
+                <button type="button" role="tab" aria-selected="false" data-go="2"><span>Duit</span></button>
+            </div>
         </div>
     </section>
 
@@ -416,7 +353,7 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="assets/js/hero-shader.js?v=20261222c" defer></script>
-<script src="assets/js/main.js?v=20261222c" defer></script>
+<script src="assets/js/hero-shader.js?v=20261222d" defer></script>
+<script src="assets/js/main.js?v=20261222d" defer></script>
 </body>
 </html>
