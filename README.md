@@ -13,19 +13,20 @@ New folder/
     │   ├── tokens.css         Warna, saiz teks, jarak, gerakan
     │   ├── base.css           Reset, tipografi, animasi masuk
     │   ├── components.css     Kursor, header, butang pil, lencana, cincin 3D
-    │   └── sections.css       Hero, kerja, manifesto, tiang, galeri, tentang, hubungi
+    │   └── sections.css       Hero, kerja, manifesto, tiang, moments, tentang, hubungi
     ├── js/
     │   ├── hero-shader.js     Latar cecair + bebola kaca di hero (WebGL)
-    │   └── main.js            Skrol licin, animasi, manifesto, galeri, kursor
+    │   └── main.js            Skrol licin, animasi, manifesto, parallax, kursor
     └── img/
         ├── irfan.jpg          Foto profil (bahagian About)
         ├── irfan-floor.jpg    Gambar penuh (bahagian Approach)
         ├── irfan-stool.jpg    Potret berblazer (Contact)
-        ├── irfan-portrait.jpg Potret tutup muka (Manifesto, galeri)
+        ├── irfan-portrait.jpg Potret tutup muka (Manifesto)
+        ├── moment-*.jpg       Tiga gambar bahagian Moments (booth, team, stage)
         └── projects/          Tangkapan skrin projek
             ├── banner-laserar.jpg, banner-firodos.jpg, banner-duit.jpg   Banner kad projek (karusel Work)
             ├── laserar-wide.jpg, duit-wide.jpg   Gambar lebar (simpanan)
-            ├── laserar*.jpg, duit*.jpg, firodos-rally*.jpg   Gambar segi empat (galeri jubin)
+            ├── laserar*.jpg, duit*.jpg, firodos-rally*.jpg   Gambar segi empat (simpanan)
             ├── laserar/   Skrin app LaserAR satu demi satu (galeri seret)
             ├── duit/      Skrin app Duit satu demi satu
             └── firodos/   Screenshot game Firodos Rally
@@ -48,7 +49,7 @@ Buka melalui server:
 | LaserAR | `assets/img/projects/laserar.jpg`, `laserar-2.jpg`, `laserar-3.jpg` | Sudah ada (screenshot app daripada banner INNOCOM2026) |
 | Duit | `assets/img/projects/duit.jpg`, `duit-2.jpg` | Sudah ada (screenshot daripada duit-app-a2d78.web.app) |
 | Gambar penuh (bahagian Approach) | `assets/img/beyond.jpg` | Tukar `src` dalam `.beyond__media` |
-| Galeri jubin | mana-mana | Ganti `<figure class="tile ph …">` dengan `<figure class="tile"><img src="…" alt=""></figure>` |
+| Moments | 3 gambar | Ganti fail `assets/img/moment-*.jpg` atau ubah caption dalam `<figcaption>` |
 
 ## Kemas kini teks
 
