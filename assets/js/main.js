@@ -52,6 +52,11 @@
         else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     }));
 
+    /* ---------- Header: bar gelap selepas hero ---------- */
+    const header = $('.header');
+    const onScroll = () => { if (header) header.classList.toggle('is-solid', scrollY > 80); };
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
     /* ---------- Animasi masuk ---------- */
     const io = new IntersectionObserver(es => es.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
