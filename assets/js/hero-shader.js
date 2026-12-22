@@ -1,8 +1,9 @@
-/* Hero: cecair kabur (hijau gelap, amber, hitam) dengan bebola kaca yang membiaskan latar. WebGL tulen. */
+/* Hero: kain sutera yang mengalir (hitam, hijau sage, coklat keemasan) dengan bebola kaca yang membiaskannya.
+   Lipatan sutera diadaptasi daripada komponen Silk (React Bits), ditulis semula dalam WebGL tulen tanpa React. */
 (function () {
     const canvas = document.querySelector('.hero__canvas');
     if (!canvas) return;
-    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
     if (!gl) { canvas.remove(); return; }
 
     const vert = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
@@ -13,91 +14,126 @@
         precision mediump float;
         #endif
         uniform vec2 uRes;
-        uniform float uTime;
+        uniform float uTime;      /* aliran sutera */
+        uniform float uClock;     /* masa sebenar, untuk bebola dan bijian */
         uniform vec2 uMouse;
         uniform float uScroll;
+        uniform vec4 uPointer;    /* xy dalam uv, z = sentuhan, w = jejari */
+        uniform vec2 uDrag;
+        uniform vec4 uWaves[4];   /* riak klik: xy, jejari, kekuatan */
+        uniform float uFold;
+        uniform float uPresence;
+        uniform vec2 uLight;
+
+        const float SCALE = 0.95;
+        const float WAVE = 1.0;
+        const float RIPPLE = 0.35;
+        const float DEPTH = 0.42;
+        const float SHEEN = 0.55;
+        const float GLOW = 0.35;
 
         float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-        float noise(vec2 p) {
+        float vnoise(vec2 p) {
             vec2 i = floor(p), f = fract(p);
             vec2 u = f * f * (3.0 - 2.0 * f);
             return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
                        mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
         }
-        float soft(vec2 p) {
-            float v = 0.0, a = 0.55;
-            mat2 r = mat2(0.8, 0.6, -0.6, 0.8);
-            for (int i = 0; i < 2; i++) { v += a * noise(p); p = r * p * 2.0; a *= 0.45; }
-            return v / 0.8;
-        }
-        float fbm(vec2 p) {
-            float v = 0.0, a = 0.5;
-            mat2 r = mat2(0.8, 0.6, -0.6, 0.8);
-            for (int i = 0; i < 4; i++) { v += a * noise(p); p = r * p * 2.0; a *= 0.5; }
-            return v;
+
+        vec2 bend(vec2 uv) {
+            vec2 aspect = vec2(uRes.x / uRes.y, 1.0);
+            vec2 off = (uv - uPointer.xy) * aspect;
+            float touch = uPointer.z * exp(-dot(off, off) / (uPointer.w * uPointer.w));
+            uv -= uDrag * touch;
+            for (int i = 0; i < 4; i++) {
+                vec4 w = uWaves[i];
+                if (w.w <= 0.0) continue;
+                vec2 q = (uv - w.xy) * aspect;
+                float dist = length(q);
+                float front = dist - w.z;
+                float ring = exp(-front * front * 60.0) * w.w;
+                uv += q / max(dist, 0.0001) / aspect * ring * 0.034 * sin(front * 34.0);
+            }
+            return uv;
         }
 
-        /* Latar: jalur cahaya bergelombang (hitam, hijau sage, coklat keemasan) */
-        vec3 ramp(float v) {
-            vec3 k0 = vec3(0.012, 0.013, 0.010);
-            vec3 k1 = vec3(0.13, 0.16, 0.11);
-            vec3 k2 = vec3(0.40, 0.46, 0.34);
-            vec3 k3 = vec3(0.70, 0.55, 0.36);
-            vec3 c = mix(k0, k1, smoothstep(0.28, 0.50, v));
-            c = mix(c, k2, smoothstep(0.42, 0.66, v));
-            c = mix(c, k3, smoothstep(0.62, 0.88, v));
-            return c;
+        float silk(vec2 uv) {
+            vec2 tex = uv * SCALE * SCALE;
+            float t = uTime;
+            tex.y += 0.03 * WAVE * sin(8.0 * tex.x - t);
+            return 0.6 + 0.4 * uFold * sin(5.0 * (tex.x + tex.y + cos(3.0 * tex.x + 5.0 * tex.y) + 0.02 * t)
+                   + RIPPLE * sin(20.0 * (tex.x + tex.y - 0.1 * t)));
         }
-        float field(vec2 p, float t) {
-            vec2 q = vec2(soft(p * 0.7 + vec2(0.0, t)), soft(p * 0.7 + vec2(5.2, 1.3) - t * 0.7));
-            vec2 w = vec2(soft(p * 0.75 + 2.0 * q + vec2(1.7, 9.2) + t * 0.5), soft(p * 0.75 + 2.0 * q + vec2(8.3, 2.8) - t * 0.4));
-            float f = soft(p * 0.6 + 2.2 * w);
-            return 0.5 + 0.5 * sin(f * 9.0 + p.x * 1.1 - p.y * 0.5 + t * 2.0);
+
+        /* Warna kain pada satu titik uv */
+        vec3 cloth(vec2 coord) {
+            float pattern = silk(coord);
+            float n = clamp((pattern - 0.2) / 0.8, 0.0, 1.0);
+            vec2 st = vec2(1.0 / uRes.y);
+            float gx = silk(coord + vec2(st.x * 2.0, 0.0)) - pattern;
+            float gy = silk(coord + vec2(0.0, st.y * 2.0)) - pattern;
+            vec3 nrm = normalize(vec3(-gx * 13.0, -gy * 13.0, 1.0));
+            vec3 L = normalize(vec3(uLight, 0.85));
+            float relief = 1.0 + (dot(nrm, L) - L.z) * 1.8 * DEPTH;
+            float gloss = pow(max(dot(nrm, normalize(L + vec3(0.0, 0.0, 1.0))), 0.0), 48.0) * smoothstep(0.25, 0.85, n);
+            float shine = (gloss * 0.85 + pow(n, 5.0) * 0.4) * SHEEN;
+
+            /* Palet monopo: lipatan bertukar antara hijau sage dan coklat keemasan */
+            vec3 sage = vec3(0.40, 0.47, 0.35);
+            vec3 tan  = vec3(0.80, 0.60, 0.37);
+            vec3 moss = vec3(0.03, 0.04, 0.03);
+            float pick = smoothstep(0.32, 0.68, vnoise(coord * vec2(2.4, 2.8) + vec2(uTime * 0.035, -uTime * 0.02)));
+            vec3 crest = mix(sage, tan, pick);
+            vec3 tone = mix(moss, crest, smoothstep(0.12, 0.75, n));
+
+            float floorV = mix(0.2, 0.03, DEPTH);
+            float shade = floorV + (1.0 - floorV) * pow(n, 1.0 + 1.4 * DEPTH);
+            vec3 lit = tone * shade * relief;
+            vec3 tint = mix(crest, vec3(1.0, 0.92, 0.8), 0.45);
+            lit += tint * (shine + pow(n, 6.0) * GLOW * 0.55) * 0.55;
+            return clamp(lit * 1.3, 0.0, 1.0);
         }
-        vec3 liquid(vec2 p, float t) { return ramp(field(p, t)); }
+
+        vec2 toUv(vec2 p) { return vec2(p.x * uRes.y / uRes.x + 0.5, p.y + 0.5); }
 
         void main() {
             vec2 uv = gl_FragCoord.xy / uRes;
             vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
-            float t = uTime * 0.045;
-            vec2 pm = p + uMouse * 0.05;
+            vec3 col = cloth(bend(uv));
 
-            vec3 col = liquid(pm, t);
-
-            /* Bola kaca: besar, hanyut perlahan dan ikut tetikus */
+            /* Bebola kaca: besar, hanyut perlahan dan ikut tetikus */
             float asp = uRes.x / uRes.y;
             vec2 c = vec2(min(0.47, asp * 0.5 - 0.2), 0.28);
-            c += vec2(sin(uTime * 0.13) * 0.07 + sin(uTime * 0.31) * 0.02, cos(uTime * 0.11) * 0.05 + sin(uTime * 0.23) * 0.015);
+            c += vec2(sin(uClock * 0.13) * 0.07 + sin(uClock * 0.31) * 0.02, cos(uClock * 0.11) * 0.05 + sin(uClock * 0.23) * 0.015);
             c += uMouse * vec2(0.12, 0.09);
             c.y += uScroll * 0.45;
-            float R = 0.70 + sin(uTime * 0.19) * 0.015;
+            float R = 0.70 + sin(uClock * 0.19) * 0.015;
             vec2 d = p - c;
             float r = length(d);
             if (r < R + 0.01) {
                 vec2 n2 = d / R;
                 float z = sqrt(max(0.0, 1.0 - dot(n2, n2)));
                 float e = pow(1.0 - z, 3.0);
-                /* Tengah: imej terbalik dan diperbesar; tepi: imej dimampatkan jadi jalur */
-                vec2 base = c - d * 0.55 + vec2(0.25, -0.1);
-                vec2 off = n2 * e * 1.9;
+                /* Tengah: imej terbalik; tepi: imej dimampatkan jadi jalur, dengan pecahan warna */
+                vec2 base = c - d * 0.55 + vec2(0.18, -0.08);
+                vec2 off = n2 * e * 1.6;
                 vec3 inner;
-                inner.r = liquid(base + off * 1.06, t + 0.3).r;
-                inner.g = liquid(base + off, t + 0.3).g;
-                inner.b = liquid(base + off * 0.94, t + 0.3).b;
-                inner *= 0.62 + 0.45 * e;
-                /* Gelang gelap tipis di dalam tepi, kemudian kilauan */
-                inner *= 1.0 - smoothstep(0.80, 0.93, length(n2)) * (1.0 - smoothstep(0.93, 0.985, length(n2))) * 0.55;
+                inner.r = cloth(toUv(base + off * 1.05)).r;
+                inner.g = cloth(toUv(base + off)).g;
+                inner.b = cloth(toUv(base + off * 0.95)).b;
+                inner *= 0.7 + 0.4 * e;
+                float rl = length(n2);
+                inner *= 1.0 - smoothstep(0.80, 0.93, rl) * (1.0 - smoothstep(0.93, 0.985, rl)) * 0.5;
                 float spec = pow(max(dot(vec3(n2, z), normalize(vec3(-0.5, 0.6, 0.62))), 0.0), 80.0);
-                inner += spec * 0.22;
+                inner += spec * 0.2;
                 col = mix(col, inner, smoothstep(R + 0.004, R - 0.004, r));
             }
-            /* Garis tepi halus */
-            col += smoothstep(0.006, 0.0, abs(r - R)) * vec3(0.45, 0.38, 0.28) * 0.5;
+            col += smoothstep(0.006, 0.0, abs(r - R)) * vec3(0.45, 0.38, 0.28) * 0.45;
 
-            /* Bawah memudar ke hitam, bijian filem */
+            /* Bawah memudar ke hitam, bijian filem, intro */
             col *= mix(0.2, 1.0, smoothstep(0.0, 0.4, uv.y));
-            col += (hash(gl_FragCoord.xy + fract(uTime) * 91.0) - 0.5) * 0.085;
-
+            col += (hash(gl_FragCoord.xy + fract(uClock) * 91.0) - 0.5) * 0.08;
+            col *= uPresence;
             gl_FragColor = vec4(col, 1.0);
         }`;
 
@@ -121,43 +157,109 @@
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
-    const U = {
-        res: gl.getUniformLocation(prog, 'uRes'),
-        time: gl.getUniformLocation(prog, 'uTime'),
-        mouse: gl.getUniformLocation(prog, 'uMouse'),
-        scroll: gl.getUniformLocation(prog, 'uScroll')
-    };
+    const U = {};
+    ['uRes', 'uTime', 'uClock', 'uMouse', 'uScroll', 'uPointer', 'uDrag', 'uWaves', 'uFold', 'uPresence', 'uLight']
+        .forEach(n => { U[n] = gl.getUniformLocation(prog, n); });
 
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const SCALE = 0.5;
-    const m = { x: 0, y: 0, tx: 0, ty: 0 };
-    let visible = true;
+    const SPEED = 4;
+    const INTRO = 2.2, RUSH = 1.6, WAVE_LIFE = 1.6;
+    const LIGHT = [-0.55, 0.7], TILT = Math.hypot(LIGHT[0], LIGHT[1]);
+    const ease = t => t * t * t * (t * (t * 6 - 15) + 10);
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+    const pointer = { x: 0, y: 0, inside: false };
+    const st = { flow: 0, intro: reduce ? 1 : 0, touch: 0, x: 0, y: 0, dx: 0, dy: 0, lx: LIGHT[0], ly: LIGHT[1], mx: 0, my: 0 };
+    const waves = [], waveData = new Float32Array(16);
+    let visible = true, last = 0, clock = 30;
+    const view = { w: 1, h: 1 };
 
     function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2) * SCALE;
-        canvas.width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
-        canvas.height = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+        const rect = canvas.getBoundingClientRect();
+        view.w = Math.max(1, rect.width); view.h = Math.max(1, rect.height);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2) * 0.6;
+        canvas.width = Math.max(1, Math.floor(view.w * dpr));
+        canvas.height = Math.max(1, Math.floor(view.h * dpr));
         gl.viewport(0, 0, canvas.width, canvas.height);
-        if (reduce) draw(30);
+        if (reduce) render();
     }
-    function draw(time) {
-        m.x += (m.tx - m.x) * 0.035;
-        m.y += (m.ty - m.y) * 0.035;
-        const s = Math.min(1, window.scrollY / (canvas.clientHeight || 1));
-        gl.uniform2f(U.res, canvas.width, canvas.height);
-        gl.uniform1f(U.time, time);
-        gl.uniform2f(U.mouse, m.x, m.y);
-        gl.uniform1f(U.scroll, s);
+
+    function render() {
+        const unfold = ease(st.intro);
+        waveData.fill(0);
+        waves.slice(-4).forEach((w, i) => waveData.set([w.x, w.y, w.age * 0.6, Math.exp(-w.age / (WAVE_LIFE * 0.45))], i * 4));
+        gl.uniform2f(U.uRes, canvas.width, canvas.height);
+        gl.uniform1f(U.uTime, st.flow - RUSH * (1 - unfold));
+        gl.uniform1f(U.uClock, clock);
+        gl.uniform2f(U.uMouse, st.mx, st.my);
+        gl.uniform1f(U.uScroll, Math.min(1, window.scrollY / (view.h || 1)));
+        gl.uniform4f(U.uPointer, st.x / view.w, 1 - st.y / view.h, st.touch, 0.32);
+        gl.uniform2f(U.uDrag, st.dx, st.dy);
+        gl.uniform4fv(U.uWaves, waveData);
+        gl.uniform1f(U.uFold, 0.25 + 0.75 * unfold);
+        gl.uniform1f(U.uPresence, 1 - Math.pow(1 - st.intro, 3));
+        gl.uniform2f(U.uLight, st.lx, st.ly);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
 
-    addEventListener('pointermove', e => { m.tx = e.clientX / innerWidth - 0.5; m.ty = 0.5 - e.clientY / innerHeight; });
+    function frame(now) {
+        requestAnimationFrame(frame);
+        if (!visible || document.hidden) { last = 0; return; }
+        const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+        last = now;
+        clock += dt;
+        st.flow += dt * 0.1 * SPEED;
+        if (st.intro < 1) st.intro = Math.min(1, st.intro + dt / INTRO);
+
+        const engaged = pointer.inside;
+        if (engaged && st.touch < 0.01) { st.x = pointer.x; st.y = pointer.y; }
+        const follow = 1 - Math.exp(-dt * 10);
+        const px = st.x, py = st.y;
+        st.x += (pointer.x - st.x) * follow;
+        st.y += (pointer.y - st.y) * follow;
+        const vx = (st.x - px) / Math.max(dt, 0.001) / view.h, vy = (st.y - py) / Math.max(dt, 0.001) / view.h;
+        const db = 1 - Math.exp(-dt * 4);
+        st.dx += (clamp(vx * 0.03, -0.06, 0.06) - st.dx) * db;
+        st.dy += (clamp(-vy * 0.03, -0.06, 0.06) - st.dy) * db;
+        st.touch += ((engaged ? 1 : 0) - st.touch) * (1 - Math.exp(-dt * (engaged ? 3.5 : 1.4)));
+
+        /* Cahaya berpusing ikut kursor */
+        let gx = LIGHT[0], gy = LIGHT[1];
+        if (engaged) {
+            const ax = (pointer.x / view.w - 0.5) * (view.w / view.h), ay = 0.5 - pointer.y / view.h;
+            const reach = Math.hypot(ax, ay);
+            if (reach > 0.04) { gx = ax / reach * TILT; gy = ay / reach * TILT; } else { gx = st.lx; gy = st.ly; }
+        }
+        const lf = 1 - Math.exp(-dt * 3);
+        st.lx += (gx - st.lx) * lf; st.ly += (gy - st.ly) * lf;
+
+        /* Bebola kaca ikut tetikus perlahan */
+        const tmx = engaged ? pointer.x / view.w - 0.5 : 0, tmy = engaged ? 0.5 - pointer.y / view.h : 0;
+        st.mx += (tmx - st.mx) * 0.035; st.my += (tmy - st.my) * 0.035;
+
+        for (let i = waves.length - 1; i >= 0; i--) { waves[i].age += dt; if (waves[i].age > WAVE_LIFE * 2.5) waves.splice(i, 1); }
+        render();
+    }
+
+    function locate(e) {
+        const r = canvas.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        return { x, y, inside: x >= 0 && y >= 0 && x <= r.width && y <= r.height };
+    }
+    addEventListener('pointermove', e => { const q = locate(e); pointer.x = q.x; pointer.y = q.y; pointer.inside = q.inside; }, { passive: true });
+    addEventListener('pointerdown', e => {
+        if (reduce) return;
+        const q = locate(e);
+        if (!q.inside) return;
+        waves.push({ x: q.x / view.w, y: 1 - q.y / view.h, age: 0 });
+        if (waves.length > 4) waves.shift();
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { pointer.inside = false; });
     addEventListener('resize', resize);
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
 
     resize();
-    const start = performance.now();
-    if (reduce) draw(30);
-    else (function loop(now) { if (visible) draw(30 + (now - start) / 1000); requestAnimationFrame(loop); })(start);
+    if (reduce) { st.flow = 3; render(); }
+    else requestAnimationFrame(frame);
     requestAnimationFrame(() => canvas.classList.add('is-ready'));
 })();
