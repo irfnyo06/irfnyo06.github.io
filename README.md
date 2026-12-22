@@ -20,7 +20,7 @@ New folder/
     └── img/
         ├── irfan.jpg          Foto profil (bahagian About)
         ├── irfan-floor.jpg    Gambar penuh (bahagian Approach)
-        ├── irfan-stool.jpg    Potret berblazer (About, Contact, galeri)
+        ├── irfan-stool.jpg    Potret berblazer (Contact)
         ├── irfan-portrait.jpg Potret tutup muka (Manifesto, galeri)
         └── projects/          Tangkapan skrin projek
             ├── banner-laserar.jpg, banner-firodos.jpg, banner-duit.jpg   Banner kad projek (karusel Work)

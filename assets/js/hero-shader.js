@@ -133,9 +133,10 @@
             /* Bawah memudar ke hitam, bijian filem, intro */
             col *= mix(0.2, 1.0, smoothstep(0.0, 0.4, uv.y));
             /* Bijian halus setiap piksel, juga menghilangkan jalur warna (banding) */
-            float g1 = hash(gl_FragCoord.xy + fract(uClock * 7.0) * 91.0);
-            float g2 = hash(gl_FragCoord.xy * 1.37 + fract(uClock * 5.0) * 53.0);
-            col += (g1 + g2 - 1.0) * 0.06;
+            vec2 gp = floor(gl_FragCoord.xy / 1.6);
+            float g1 = hash(gp + fract(uClock * 7.0) * 91.0);
+            float g2 = hash(gp * 1.37 + fract(uClock * 5.0) * 53.0);
+            col += (g1 + g2 - 1.0) * 0.1;
             col *= uPresence;
             gl_FragColor = vec4(col, 1.0);
         }`;
