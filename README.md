@@ -22,9 +22,11 @@ New folder/
         ├── irfan-floor.jpg    Gambar penuh (bahagian Approach)
         ├── irfan-standing.jpg Galeri jubin
         └── projects/          Tangkapan skrin projek
-            ├── firodos-rally.jpg … firodos-rally-4.jpg
-            ├── laserar.jpg, laserar-2.jpg, laserar-3.jpg
-            └── duit.jpg, duit-2.jpg
+            ├── laserar-wide.jpg, duit-wide.jpg   Gambar utama kajian kes (16:9)
+            ├── laserar*.jpg, duit*.jpg, firodos-rally*.jpg   Gambar segi empat (galeri jubin)
+            ├── laserar/   Skrin app LaserAR satu demi satu (galeri seret)
+            ├── duit/      Skrin app Duit satu demi satu
+            └── firodos/   Screenshot game Firodos Rally
 ```
 
 Pustaka luar (CDN): fon Poppins (Google Fonts) dan Lenis untuk skrol licin. Kalau tiada internet, laman tetap jalan dengan skrol biasa.

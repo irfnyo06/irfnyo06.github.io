@@ -153,4 +153,119 @@
         if (lenis) setTimeout(() => lenis.resize(), 1300);
     });
 
+    /* ---------- Galeri projek: seret dengan tetikus ---------- */
+    $$('.case__gallery').forEach(g => {
+        let down = false, sx = 0, sl = 0, v = 0, lastX = 0, raf = 0;
+        g.addEventListener('pointerdown', e => {
+            if (e.pointerType !== 'mouse') return; // sentuh guna skrol asli
+            down = true; sx = lastX = e.clientX; sl = g.scrollLeft; v = 0; g.dataset.moved = '';
+            cancelAnimationFrame(raf); g.classList.add('is-drag');
+        });
+        addEventListener('pointermove', e => {
+            if (!down) return;
+            if (Math.abs(e.clientX - sx) > 6) g.dataset.moved = '1';
+            g.scrollLeft = sl - (e.clientX - sx);
+            v = e.clientX - lastX; lastX = e.clientX;
+        });
+        addEventListener('pointerup', () => {
+            if (!down) return;
+            down = false; g.classList.remove('is-drag');
+            (function glide() { // sambung dengan momentum
+                if (Math.abs(v) < 0.5) return;
+                g.scrollLeft -= v; v *= 0.92; raf = requestAnimationFrame(glide);
+            })();
+        });
+        // Roda mendatar (trackpad) sahaja; roda menegak terus skrol laman
+        g.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.stopPropagation(); }, { passive: true });
+    });
+
+    /* ---------- Lightbox: tekan gambar projek untuk lihat besar ---------- */
+    const lb = document.createElement('div');
+    lb.className = 'lightbox';
+    lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Image viewer');
+    lb.innerHTML = '<button class="lightbox__close" aria-label="Close">×</button>' +
+        '<button class="lightbox__nav lightbox__prev" aria-label="Previous image">←</button>' +
+        '<figure class="lightbox__fig"><img alt=""><figcaption></figcaption></figure>' +
+        '<button class="lightbox__nav lightbox__next" aria-label="Next image">→</button>' +
+        '<p class="lightbox__count"></p>';
+    document.body.appendChild(lb);
+    const lbImg = $('img', lb), lbCap = $('figcaption', lb), lbCount = $('.lightbox__count', lb);
+    let lbList = [], lbIdx = 0, lbReturn = null;
+
+    function lbShow(i) {
+        lbIdx = (i + lbList.length) % lbList.length;
+        const it = lbList[lbIdx];
+        lbImg.src = it.src; lbImg.alt = it.cap || '';
+        lbCap.textContent = it.cap || '';
+        lbCount.textContent = `${lbIdx + 1} / ${lbList.length}`;
+        lb.classList.toggle('is-single', lbList.length < 2);
+    }
+    function lbOpen(list, i) {
+        lbList = list; lbReturn = document.activeElement;
+        lbShow(i); lb.classList.add('is-open');
+        document.documentElement.classList.add('lb-lock');
+        if (lenis) lenis.stop();
+        $('.lightbox__close', lb).focus();
+    }
+    function lbClose() {
+        lb.classList.remove('is-open');
+        document.documentElement.classList.remove('lb-lock');
+        if (lenis) lenis.start();
+        if (lbReturn) lbReturn.focus();
+    }
+    $('.lightbox__close', lb).addEventListener('click', lbClose);
+    $('.lightbox__prev', lb).addEventListener('click', () => lbShow(lbIdx - 1));
+    $('.lightbox__next', lb).addEventListener('click', () => lbShow(lbIdx + 1));
+    lb.addEventListener('click', e => { if (e.target === lb) lbClose(); });
+    addEventListener('keydown', e => {
+        if (!lb.classList.contains('is-open')) return;
+        if (e.key === 'Escape') lbClose();
+        else if (e.key === 'ArrowRight') lbShow(lbIdx + 1);
+        else if (e.key === 'ArrowLeft') lbShow(lbIdx - 1);
+    });
+    // Leret di telefon
+    let tx = null;
+    lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+        if (tx === null) return;
+        const dx = e.changedTouches[0].clientX - tx; tx = null;
+        if (Math.abs(dx) > 50) lbShow(lbIdx + (dx < 0 ? 1 : -1));
+    });
+
+    $$('.case').forEach(c => {
+        const g = $('.case__gallery', c);
+        const figs = g ? $$('figure', g) : [];
+        const list = figs.map(f => ({ src: $('img', f).getAttribute('src'), cap: ($('figcaption', f) || {}).textContent }));
+        figs.forEach((f, i) => {
+            f.dataset.cursor = 'View';
+            f.addEventListener('click', () => { if (g.dataset.moved) return; lbOpen(list, i); });
+        });
+        // Gambar utama tanpa link: buka gambar utama diikuti galeri
+        const hero = $('.case__hero[data-lightbox]', c);
+        if (hero) {
+            const img = $('img', hero);
+            const all = [{ src: img.getAttribute('src'), cap: img.alt }].concat(list);
+            const open = () => lbOpen(all, 0);
+            hero.addEventListener('click', open);
+            hero.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+        }
+    });
+
+    // Gambar lain: foto diri dan galeri jubin
+    const makeViewable = (el, list, i) => {
+        el.dataset.cursor = 'View';
+        el.setAttribute('role', 'button'); el.tabIndex = 0;
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', () => lbOpen(list, i));
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lbOpen(list, i); } });
+    };
+    const photos = $$('.beyond__media, .profile__photo, .contact__photo').filter(el => $('img', el));
+    const photoList = photos.map(el => ({ src: $('img', el).getAttribute('src'), cap: $('img', el).alt }));
+    photos.forEach((el, i) => makeViewable(el, photoList, i));
+
+    const tileEls = $$('.tile').filter(t => $('img', t));
+    const tileSrcs = [...new Set(tileEls.map(t => $('img', t).getAttribute('src')))];
+    const tileList = tileSrcs.map(src => ({ src, cap: '' }));
+    tileEls.forEach(t => makeViewable(t, tileList, tileSrcs.indexOf($('img', t).getAttribute('src'))));
+
 })();

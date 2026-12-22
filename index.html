@@ -59,41 +59,135 @@
     <section id="work" class="section work">
         <div class="container">
             <p class="label rv"><span class="arrow">→</span> Selected work</p>
+            <h2 class="work__heading rv-mask"><span class="mask"><span>Three projects,</span></span> <span class="mask"><span>three kinds of software.</span></span></h2>
 
-            <div class="work__grid">
-                <!-- 01 LaserAR -->
-                <article class="work__item rv">
-                    <div class="work__media" data-cursor="View" aria-label="LaserAR">
-                        <img src="assets/img/projects/laserar.jpg" alt="LaserAR app: product catalogue, live AR wall preview and order tracking" loading="lazy">
+            <!-- 01 LaserAR -->
+            <article class="case" id="laserar">
+                <header class="case__head rv">
+                    <span class="case__no">01</span>
+                    <h3 class="case__title">LaserAR</h3>
+                    <p class="case__kicker">Mobile AR ordering system · Final year project</p>
+                </header>
+                <div class="work__media case__hero rv" data-cursor="View" data-lightbox role="button" tabindex="0" aria-label="View LaserAR screens">
+                    <img src="assets/img/projects/laserar-wide.jpg" alt="Five LaserAR screens: sign in, product catalogue, live AR preview, AR frame preview and order tracking" loading="lazy">
+                </div>
+                <div class="case__body">
+                    <div class="case__text rv">
+                        <p class="case__lead">NZ LaserWork Creation took every order by WhatsApp. Orders went missing, customers could not see a design on their wall before buying, and every price was a manual quote.</p>
+                        <p class="case__p">LaserAR replaces that with one connected mobile app. Customers browse the catalogue or upload their own design, place it on their own wall in real time with markerless AR, and get a price worked out from the size and material. They pay through ToyyibPay and follow each order from submitted to delivered. Staff and admin have their own screens for orders, quotations, production and stock.</p>
+                        <ul class="case__features">
+                            <li>Live AR wall preview at true size</li>
+                            <li>Automatic price by size and material</li>
+                            <li>Secure online payment via ToyyibPay</li>
+                            <li>Real-time order tracking</li>
+                            <li>Customer, staff and admin roles</li>
+                            <li>Built with Agile, in sprints</li>
+                        </ul>
+                        <p class="work__award"><span class="dot"></span><span>Gold Medal, INNOCOM2026 (Top 3 Best Project)</span></p>
                     </div>
-                    <h3 class="work__title">LaserAR</h3>
-                    <p class="work__tags">Flutter, Dart, Firebase, AR, ToyyibPay, Blender</p>
-                    <p class="work__desc">Final year project, built in a team of three for NZ LaserWork Creation. A mobile AR ordering system that replaces messy WhatsApp orders: customers preview laser-cut designs on their own wall with live AR, get an automatic price by size and material, pay securely through ToyyibPay and track every order in real time. Separate customer, staff and admin roles, built with Agile.</p>
-                    <p class="work__award"><span class="dot"></span><span>Gold Medal, INNOCOM2026 (Top 3 Best Project)</span></p>
-                </article>
+                    <dl class="case__meta rv">
+                        <div><dt>Year</dt><dd>2026</dd></div>
+                        <div><dt>Role</dt><dd>Developer, team of three</dd></div>
+                        <div><dt>Client</dt><dd>NZ LaserWork Creation</dd></div>
+                        <div><dt>Stack</dt><dd>Flutter, Dart, Firebase Auth, Cloud Firestore, model-viewer AR, ToyyibPay, Blender 3D models</dd></div>
+                    </dl>
+                </div>
+                <div class="case__gallery" data-cursor="Drag">
+                    <figure><img src="assets/img/projects/laserar/catalog.jpg" alt="" loading="lazy"><figcaption>Product catalogue</figcaption></figure>
+                    <figure><img src="assets/img/projects/laserar/ar.jpg" alt="" loading="lazy"><figcaption>Live AR on a real wall</figcaption></figure>
+                    <figure><img src="assets/img/projects/laserar/preview.jpg" alt="" loading="lazy"><figcaption>AR preview with true size</figcaption></figure>
+                    <figure><img src="assets/img/projects/laserar/pay.jpg" alt="" loading="lazy"><figcaption>ToyyibPay payment</figcaption></figure>
+                    <figure><img src="assets/img/projects/laserar/track.jpg" alt="" loading="lazy"><figcaption>Order tracking</figcaption></figure>
+                    <figure><img src="assets/img/projects/laserar/login.jpg" alt="" loading="lazy"><figcaption>Sign in</figcaption></figure>
+                </div>
+            </article>
 
-                <!-- 02 Firodos Rally -->
-                <article class="work__item rv">
-                    <a href="https://irfnyo06.github.io/firodos-rally/" target="_blank" rel="noopener" class="work__media" data-cursor="Play" aria-label="Firodos Rally">
-                        <img src="assets/img/projects/firodos-rally.jpg" alt="Firodos Rally main menu" loading="lazy" style="object-position: 8% 50%;">
-                    </a>
-                    <h3 class="work__title">Firodos Rally</h3>
-                    <p class="work__tags">Three.js, WebGL, Jolt Physics, Effekseer</p>
-                    <p class="work__desc">A 3D rally game that runs right in the browser: seven tours, 21 stages on real circuit lines, six cars and one co-driver. Vehicle physics, rain, snow and night conditions, and a ghost car.</p>
-                    <a href="https://irfnyo06.github.io/firodos-rally/" target="_blank" rel="noopener" class="link-arrow"><span class="arrow">→</span> <span>Play now</span></a>
-                </article>
+            <!-- 02 Firodos Rally -->
+            <article class="case" id="firodos">
+                <header class="case__head rv">
+                    <span class="case__no">02</span>
+                    <h3 class="case__title">Firodos Rally</h3>
+                    <p class="case__kicker">3D rally game in the browser · Personal project</p>
+                </header>
+                <div class="work__media case__hero rv" data-cursor="View" data-lightbox role="button" tabindex="0" aria-label="View Firodos Rally screenshots">
+                    <img src="assets/img/projects/firodos-rally.jpg" alt="Firodos Rally main menu with a rally car at the start arch" loading="lazy">
+                </div>
+                <div class="case__body">
+                    <div class="case__text rv">
+                        <p class="case__lead">A full rally game that opens in a browser tab. No download, no install: click the link and drive.</p>
+                        <p class="case__p">A championship of seven countries, from the forests of Central Europe to the snow of the Winter tour and the deserts of the Gulf. Each country has three stages traced from real circuit lines, on tarmac, gravel, red dirt, mud, sand, ice and snow. Rain, snow and night change the grip and the view. A co-driver reads pace notes, a ghost car replays your best run, and medals and credits unlock new cars and paint in the garage.</p>
+                        <ul class="case__features">
+                            <li>7 countries, 21 stages</li>
+                            <li>6 cars with paint options</li>
+                            <li>Rain, snow and night</li>
+                            <li>Co-driver pace notes</li>
+                            <li>Ghost car of your best run</li>
+                            <li>Keyboard, gamepad and touch</li>
+                        </ul>
+                        <a href="https://irfnyo06.github.io/firodos-rally/" target="_blank" rel="noopener" class="case__cta" data-cursor="Play"><span>Play now</span><span class="arrow">↗</span></a>
+                    </div>
+                    <dl class="case__meta rv">
+                        <div><dt>Year</dt><dd>2026</dd></div>
+                        <div><dt>Role</dt><dd>Solo developer</dd></div>
+                        <div><dt>Platform</dt><dd>Any modern browser, desktop and mobile</dd></div>
+                        <div><dt>Stack</dt><dd>Three.js, WebGL, Jolt Physics, Effekseer, JavaScript</dd></div>
+                    </dl>
+                </div>
+                <div class="case__gallery case__gallery--wide" data-cursor="Drag">
+                    <figure><img src="assets/img/projects/firodos/forest.jpg" alt="" loading="lazy"><figcaption>Central Europe forest stage</figcaption></figure>
+                    <figure><img src="assets/img/projects/firodos/night.jpg" alt="" loading="lazy"><figcaption>Hockenheim at night, snowfall and northern lights</figcaption></figure>
+                    <figure><img src="assets/img/projects/firodos/winter.jpg" alt="" loading="lazy"><figcaption>Watkins Glen in falling snow</figcaption></figure>
+                    <figure><img src="assets/img/projects/firodos/south.jpg" alt="" loading="lazy"><figcaption>Johannesburg, red dirt savanna</figcaption></figure>
+                    <figure><img src="assets/img/projects/firodos/gulf.jpg" alt="" loading="lazy"><figcaption>Gulf desert</figcaption></figure>
+                    <figure><img src="assets/img/projects/firodos/asia.jpg" alt="" loading="lazy"><figcaption>East Asia</figcaption></figure>
+                    <figure><img src="assets/img/projects/firodos/italy.jpg" alt="" loading="lazy"><figcaption>Italy, Rally dei Colli</figcaption></figure>
+                    <figure><img src="assets/img/projects/firodos/championship.jpg" alt="" loading="lazy"><figcaption>Championship: seven countries</figcaption></figure>
+                    <figure><img src="assets/img/projects/firodos/stages.jpg" alt="" loading="lazy"><figcaption>Stage select with medal times</figcaption></figure>
+                    <figure><img src="assets/img/projects/firodos/garage.jpg" alt="" loading="lazy"><figcaption>Garage: six cars, paint options</figcaption></figure>
+                </div>
+            </article>
 
-                <!-- 03 Duit -->
-                <article class="work__item rv">
-                    <a href="https://duit-app-a2d78.web.app" target="_blank" rel="noopener" class="work__media" data-cursor="Open" aria-label="Duit">
-                        <img src="assets/img/projects/duit.jpg" alt="Duit app: sign-in screen and how-it-works guide" loading="lazy">
-                    </a>
-                    <h3 class="work__title">Duit</h3>
-                    <p class="work__tags">JavaScript, Vite, Firebase, Firestore, Tailwind CSS, Tesseract.js, PWA</p>
-                    <p class="work__desc">A daily money tracker that shows where every ringgit goes. Record spending in seconds, or snap a receipt and let OCR fill in the amount. Set a daily limit that lasts until payday, never miss a monthly bill, split bills with friends, save towards goals and read clear monthly reports. Installs on Android, iPhone and computer, works offline, in English and Bahasa Melayu. An earlier version was built in Laravel and MySQL.</p>
-                    <a href="https://duit-app-a2d78.web.app" target="_blank" rel="noopener" class="link-arrow"><span class="arrow">→</span> <span>Open the app</span></a>
-                </article>
-            </div>
+            <!-- 03 Duit -->
+            <article class="case" id="duit">
+                <header class="case__head rv">
+                    <span class="case__no">03</span>
+                    <h3 class="case__title">Duit</h3>
+                    <p class="case__kicker">Daily money tracker · Personal project</p>
+                </header>
+                <div class="work__media case__hero rv" data-cursor="View" data-lightbox role="button" tabindex="0" aria-label="View Duit screens">
+                    <img src="assets/img/projects/duit-wide.jpg" alt="Five Duit screens: accounts, entries, home, plan and reports" loading="lazy">
+                </div>
+                <div class="case__body">
+                    <div class="case__text rv">
+                        <p class="case__lead">Know where every ringgit goes. Duit is a money tracker built for the phone in your hand, made to be quicker than a notebook.</p>
+                        <p class="case__p">Record spending in a few taps, or snap a receipt and let on-device OCR fill in the amount. Cash, bank and e-wallet sit together in one total. Plan works out how much you can spend each day so the money lasts until payday, sets bills aside first and asks before you go over. Reports show where the money went and a spending calendar marks each day green or red. Amounts can be hidden with one tap and locked behind a fingerprint or password.</p>
+                        <ul class="case__features">
+                            <li>Receipt scanning with OCR</li>
+                            <li>Daily limit until payday</li>
+                            <li>Monthly bills and reminders</li>
+                            <li>Split bills, remind on WhatsApp</li>
+                            <li>Savings goals and reports</li>
+                            <li>Installable, works offline, EN and BM</li>
+                        </ul>
+                        <a href="https://duit-app-a2d78.web.app" target="_blank" rel="noopener" class="case__cta" data-cursor="Open"><span>Open the app</span><span class="arrow">↗</span></a>
+                    </div>
+                    <dl class="case__meta rv">
+                        <div><dt>Year</dt><dd>2026</dd></div>
+                        <div><dt>Role</dt><dd>Solo developer</dd></div>
+                        <div><dt>Platform</dt><dd>Android, iPhone and computer (PWA)</dd></div>
+                        <div><dt>Stack</dt><dd>JavaScript, Vite, Firebase, Firestore, Tailwind CSS, Tesseract.js. First version in Laravel and MySQL</dd></div>
+                    </dl>
+                </div>
+                <div class="case__gallery" data-cursor="Drag">
+                    <figure><img src="assets/img/projects/duit/home.jpg" alt="" loading="lazy"><figcaption>Home, amounts hidden</figcaption></figure>
+                    <figure><img src="assets/img/projects/duit/new.jpg" alt="" loading="lazy"><figcaption>New entry with receipt scan</figcaption></figure>
+                    <figure><img src="assets/img/projects/duit/entries.jpg" alt="" loading="lazy"><figcaption>Entries by month</figcaption></figure>
+                    <figure><img src="assets/img/projects/duit/plan.jpg" alt="" loading="lazy"><figcaption>Plan: payday and daily limit</figcaption></figure>
+                    <figure><img src="assets/img/projects/duit/reports.jpg" alt="" loading="lazy"><figcaption>Reports</figcaption></figure>
+                    <figure><img src="assets/img/projects/duit/accounts.jpg" alt="" loading="lazy"><figcaption>Cash, bank and e-wallet</figcaption></figure>
+                    <figure><img src="assets/img/projects/duit/guide.jpg" alt="" loading="lazy"><figcaption>Built-in picture guide</figcaption></figure>
+                </div>
+            </article>
         </div>
     </section>
 
@@ -165,7 +259,7 @@
                 <figure class="tile"><img src="assets/img/projects/duit-2.jpg" alt="" loading="lazy"></figure>
                 <figure class="tile"><img src="assets/img/projects/firodos-rally-3.jpg" alt="" loading="lazy"></figure>
                 <figure class="tile"><img src="assets/img/projects/laserar-2.jpg" alt="" loading="lazy"></figure>
-                <figure class="tile"><img src="assets/img/projects/firodos-rally-2.jpg" alt="" loading="lazy"></figure>
+                <figure class="tile"><img src="assets/img/projects/firodos/night.jpg" alt="" loading="lazy"></figure>
                 <figure class="tile"><img src="assets/img/irfan-floor.jpg" alt="" loading="lazy"></figure>
                 <figure class="tile"><img src="assets/img/projects/firodos-rally-4.jpg" alt="" loading="lazy"></figure>
             </div>
@@ -174,7 +268,7 @@
                 <figure class="tile"><img src="assets/img/irfan-standing.jpg" alt="" loading="lazy"></figure>
                 <figure class="tile"><img src="assets/img/projects/firodos-rally-3.jpg" alt="" loading="lazy"></figure>
                 <figure class="tile"><img src="assets/img/projects/laserar-3.jpg" alt="" loading="lazy"></figure>
-                <figure class="tile"><img src="assets/img/projects/firodos-rally-2.jpg" alt="" loading="lazy"></figure>
+                <figure class="tile"><img src="assets/img/projects/firodos/night.jpg" alt="" loading="lazy"></figure>
                 <figure class="tile"><img src="assets/img/projects/duit.jpg" alt="" loading="lazy"></figure>
             </div>
         </div>
