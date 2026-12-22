@@ -24,6 +24,12 @@
             return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
                        mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
         }
+        float soft(vec2 p) {
+            float v = 0.0, a = 0.55;
+            mat2 r = mat2(0.8, 0.6, -0.6, 0.8);
+            for (int i = 0; i < 2; i++) { v += a * noise(p); p = r * p * 2.0; a *= 0.45; }
+            return v / 0.8;
+        }
         float fbm(vec2 p) {
             float v = 0.0, a = 0.5;
             mat2 r = mat2(0.8, 0.6, -0.6, 0.8);
@@ -31,57 +37,66 @@
             return v;
         }
 
-        /* Latar cecair: frekuensi rendah supaya nampak kabur dan lembut */
-        vec3 liquid(vec2 p, float t) {
-            vec2 q = vec2(fbm(p * 0.8 + vec2(0.0, t)), fbm(p * 0.8 + vec2(4.3, 1.7) - t * 0.8));
-            vec2 w = vec2(fbm(p * 0.9 + 2.4 * q + vec2(1.7, 9.2) + t * 0.6), fbm(p * 0.9 + 2.4 * q + vec2(8.3, 2.8) - t * 0.5));
-            float f = fbm(p * 0.7 + 2.6 * w);
-
-            vec3 black = vec3(0.012, 0.013, 0.011);
-            vec3 moss  = vec3(0.24, 0.29, 0.21);
-            vec3 sage  = vec3(0.47, 0.55, 0.40);
-            vec3 amber = vec3(0.80, 0.58, 0.30);
-
-            vec3 c = mix(black, moss, smoothstep(0.25, 0.55, f));
-            c = mix(c, sage, smoothstep(0.5, 0.72, f) * 0.8);
-            c = mix(c, amber, smoothstep(0.52, 0.8, w.x * 0.9 + f * 0.35) * 0.95);
-            c = mix(c, black, smoothstep(0.55, 0.85, q.y) * 0.9);
+        /* Latar: jalur cahaya bergelombang (hitam, hijau sage, coklat keemasan) */
+        vec3 ramp(float v) {
+            vec3 k0 = vec3(0.012, 0.013, 0.010);
+            vec3 k1 = vec3(0.13, 0.16, 0.11);
+            vec3 k2 = vec3(0.40, 0.46, 0.34);
+            vec3 k3 = vec3(0.70, 0.55, 0.36);
+            vec3 c = mix(k0, k1, smoothstep(0.28, 0.50, v));
+            c = mix(c, k2, smoothstep(0.42, 0.66, v));
+            c = mix(c, k3, smoothstep(0.62, 0.88, v));
             return c;
         }
+        float field(vec2 p, float t) {
+            vec2 q = vec2(soft(p * 0.7 + vec2(0.0, t)), soft(p * 0.7 + vec2(5.2, 1.3) - t * 0.7));
+            vec2 w = vec2(soft(p * 0.75 + 2.0 * q + vec2(1.7, 9.2) + t * 0.5), soft(p * 0.75 + 2.0 * q + vec2(8.3, 2.8) - t * 0.4));
+            float f = soft(p * 0.6 + 2.2 * w);
+            return 0.5 + 0.5 * sin(f * 9.0 + p.x * 1.1 - p.y * 0.5 + t * 2.0);
+        }
+        vec3 liquid(vec2 p, float t) { return ramp(field(p, t)); }
 
         void main() {
             vec2 uv = gl_FragCoord.xy / uRes;
             vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
-            float t = uTime * 0.035;
-            vec2 pm = p + uMouse * 0.06;
+            float t = uTime * 0.045;
+            vec2 pm = p + uMouse * 0.05;
 
             vec3 col = liquid(pm, t);
 
-            /* Bebola kaca */
-            vec2 c = vec2(0.42 * uRes.x / uRes.y - 0.1, 0.22) + uMouse * 0.04 + vec2(sin(uTime * 0.21), cos(uTime * 0.17)) * 0.02;
-            c.y += uScroll * 0.35;
-            float R = 0.72;
+            /* Bola kaca: besar, hanyut perlahan dan ikut tetikus */
+            float asp = uRes.x / uRes.y;
+            vec2 c = vec2(min(0.47, asp * 0.5 - 0.2), 0.28);
+            c += vec2(sin(uTime * 0.13) * 0.07 + sin(uTime * 0.31) * 0.02, cos(uTime * 0.11) * 0.05 + sin(uTime * 0.23) * 0.015);
+            c += uMouse * vec2(0.12, 0.09);
+            c.y += uScroll * 0.45;
+            float R = 0.70 + sin(uTime * 0.19) * 0.015;
             vec2 d = p - c;
             float r = length(d);
-            if (r < R) {
+            if (r < R + 0.01) {
                 vec2 n2 = d / R;
                 float z = sqrt(max(0.0, 1.0 - dot(n2, n2)));
-                vec3 n = vec3(n2, z);
-                vec2 refr = pm - n2 * (1.0 - z) * 0.55 + vec2(0.15, -0.05);
-                vec3 inner = liquid(refr * 1.15, t + 0.4) * 1.12;
-                float fres = pow(1.0 - z, 3.0);
-                inner = mix(inner, vec3(0.95, 0.78, 0.48), fres * 0.55);
-                float spec = pow(max(dot(n, normalize(vec3(-0.45, 0.55, 0.75))), 0.0), 60.0);
-                inner += spec * 0.35;
-                inner *= 0.92 + 0.08 * z;
-                col = mix(col, inner, smoothstep(R, R - 0.006, r));
+                float e = pow(1.0 - z, 3.0);
+                /* Tengah: imej terbalik dan diperbesar; tepi: imej dimampatkan jadi jalur */
+                vec2 base = c - d * 0.55 + vec2(0.25, -0.1);
+                vec2 off = n2 * e * 1.9;
+                vec3 inner;
+                inner.r = liquid(base + off * 1.06, t + 0.3).r;
+                inner.g = liquid(base + off, t + 0.3).g;
+                inner.b = liquid(base + off * 0.94, t + 0.3).b;
+                inner *= 0.62 + 0.45 * e;
+                /* Gelang gelap tipis di dalam tepi, kemudian kilauan */
+                inner *= 1.0 - smoothstep(0.80, 0.93, length(n2)) * (1.0 - smoothstep(0.93, 0.985, length(n2))) * 0.55;
+                float spec = pow(max(dot(vec3(n2, z), normalize(vec3(-0.5, 0.6, 0.62))), 0.0), 80.0);
+                inner += spec * 0.22;
+                col = mix(col, inner, smoothstep(R + 0.004, R - 0.004, r));
             }
-            col += smoothstep(0.012, 0.0, abs(r - R)) * vec3(0.55, 0.45, 0.3) * 0.35;
+            /* Garis tepi halus */
+            col += smoothstep(0.006, 0.0, abs(r - R)) * vec3(0.45, 0.38, 0.28) * 0.5;
 
             /* Bawah memudar ke hitam, bijian filem */
-            col *= mix(0.25, 1.0, smoothstep(0.0, 0.45, uv.y));
-            col *= 0.9;
-            col += (hash(gl_FragCoord.xy + fract(uTime) * 91.0) - 0.5) * 0.075;
+            col *= mix(0.2, 1.0, smoothstep(0.0, 0.4, uv.y));
+            col += (hash(gl_FragCoord.xy + fract(uTime) * 91.0) - 0.5) * 0.085;
 
             gl_FragColor = vec4(col, 1.0);
         }`;
